@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How the Engineering AI Value Case is calculated</title>
+<meta name="description" content="Method, formulas and limits behind the Engineering AI Value Case: minutes saved to money, cash flow and NPV, payback, break-even adoption, scenarios and sensitivity.">
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url("/fonts/bricolage-grotesque.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url("/fonts/instrument-sans.woff2") format("woff2");font-weight:400 700;font-stretch:75% 100%;font-style:normal;font-display:swap}
+:root{--bg:#f8f7f3;--surface:#ffffff;--ink:#142d32;--muted:#56666a;--line:#dce2dc;
+--accent:#27634e;--accent-soft:#d5ebdc;--radius:10px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f2226;--surface:#142d32;
+--ink:#eef2ed;--muted:#93a89f;--line:#2c4a4e;--accent:#bde4ce;--accent-soft:#1d3a3b;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding:28px 0 8px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.crumb{font-size:.85rem;margin:0 0 14px}
+.crumb a{color:var(--accent);text-decoration:none;font-weight:600}
+.crumb a:hover{text-decoration:underline;text-underline-offset:3px}
+h1,h2,h3{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;line-height:1.2}
+h1{font-size:1.6rem;margin:0 0 6px}
+h2{font-size:1.2rem;margin:34px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+h3{font-size:1rem;margin:22px 0 6px}
+.meta{color:var(--muted);font-size:.85rem;margin:0 0 4px}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin:14px 0;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+padding:12px 14px;overflow-x:auto;font-size:.9rem;line-height:1.5}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+blockquote{margin:14px 0;padding:10px 14px;background:var(--accent-soft);border-radius:var(--radius)}
+footer{margin:40px 0 50px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+</style></head>
+<body>
+<div class="wrap">
+<header>
+  <p class="crumb"><a href="index.html">&larr; Engineering AI Value Case</a></p>
+  <h1>How the Engineering AI Value Case is calculated</h1>
+  <p class="meta">Method, formulas and limits · Oct 24, 2026</p>
+</header>
+<main>
+<h2>The big picture</h2>
+<p>The tool answers one question: if we spend money to give engineers an AI tool, is what comes back worth more than what goes out, once the time value of money is allowed for? It then tests how fragile that answer is.</p>
+<p>The logic is a straight line. Each step uses the result of the one before it:</p>
+<ol>
+<li>Work out how many minutes one task really saves, after the time spent checking the AI's answer.</li>
+<li>Turn that into hours released each year, using the number of engineers, tasks and working days.</li>
+<li>Convert hours into money, but only the share that becomes real value (the realization factor).</li>
+<li>Add any other money benefits.</li>
+<li>Subtract running cost and the one-time cost to get the cash flow for years 0 to 3.</li>
+<li>Discount each year back to today and add them up. That total is the NPV.</li>
+<li>Work out the payback time.</li>
+<li>Work out how much adoption is needed just to break even.</li>
+<li>Repeat steps 1 to 6 with every assumption at its worst end, then at its best end (stress floor and upside).</li>
+<li>Move one assumption at a time to see which one shifts the NPV most (the sensitivity chart).</li>
+</ol>
+<p>One invented example runs through every step: an engineering knowledge search assistant for 40 engineers. All figures are illustrative, in rupees, with Indian digit grouping (₹17,82,000 = 17.82 lakh).</p>
+<h2>Step 0: the inputs and their symbols</h2>
+<p>Every calculation below uses these 14 inputs. Each input is tagged Measured (it has a source, a date and a sample size) or Assumed (it has a reason and a low to high range). The example values are invented.</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Input</th>
+<th>Unit</th>
+<th>Example (assumed range)</th>
+<th>Tag in the example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N</td>
+<td>Engineers affected</td>
+<td>people</td>
+<td>40</td>
+<td>Measured</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Loaded cost per hour</td>
+<td>₹ per hour</td>
+<td>1,500 (1,200 to 1,800)</td>
+<td>Assumed</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>Tasks per engineer per working day</td>
+<td>per day</td>
+<td>6</td>
+<td>Measured</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Working days per year</td>
+<td>days</td>
+<td>220</td>
+<td>Measured</td>
+</tr>
+<tr>
+<td>t0</td>
+<td>Baseline time per task, no AI</td>
+<td>minutes</td>
+<td>20</td>
+<td>Measured</td>
+</tr>
+<tr>
+<td>t1</td>
+<td>AI-assisted time per task</td>
+<td>minutes</td>
+<td>8 (6 to 12)</td>
+<td>Assumed</td>
+</tr>
+<tr>
+<td>v</td>
+<td>Time to verify the AI answer</td>
+<td>minutes</td>
+<td>3 (2 to 6)</td>
+<td>Assumed</td>
+</tr>
+<tr>
+<td>a1, a2, a3</td>
+<td>Adoption in years 1, 2, 3</td>
+<td>share of N</td>
+<td>30%, 55%, 70% (20 to 40, 40 to 65, 50 to 80)</td>
+<td>Assumed</td>
+</tr>
+<tr>
+<td>r</td>
+<td>Realization factor</td>
+<td>share of saved time</td>
+<td>50% (20% to 70%)</td>
+<td>Assumed, always</td>
+</tr>
+<tr>
+<td>I</td>
+<td>One-time cost</td>
+<td>₹</td>
+<td>25,00,000 (20,00,000 to 35,00,000)</td>
+<td>Assumed</td>
+</tr>
+<tr>
+<td>R</td>
+<td>Annual run cost</td>
+<td>₹ per year</td>
+<td>8,00,000 (6,00,000 to 12,00,000)</td>
+<td>Assumed</td>
+</tr>
+<tr>
+<td>k</td>
+<td>Discount rate</td>
+<td>per year</td>
+<td>12% (10% to 15%)</td>
+<td>Assumed</td>
+</tr>
+</tbody>
+</table>
+<p>Two things sit outside the arithmetic. Other benefit lines (for example avoided rework) can be added as extra money per year. Strategic benefits are words only. They are listed beside the result and never enter any number.</p>
+<p>The range on an assumed input is used later, in step 9 (scenarios) and step 10 (sensitivity). The base case uses the middle value.</p>
+<h2>Steps 1 to 3: from minutes saved to money</h2>
+<h3>Step 1. Net minutes saved per task</h3>
+<p>The AI does not save the whole baseline time. The engineer still has to check the answer, and that checking time is subtracted.</p>
+<pre><code>s = max(0,  t_0 - (t_1 + v))</code></pre>
+<p>Example: 20 − (8 + 3) = 9 minutes. The max(0, ...) means a tool that is slower than the old way is counted as saving nothing, not as a negative benefit. Its costs still count in step 5, so the case simply gets worse.</p>
+<h3>Step 2. Hours released per year</h3>
+<p>Multiply out who uses it, how often, and how much each use saves.</p>
+<pre><code>H_y = (N × a_y × Q × D × s) / (60)
+   
+FTE_y = (H_y) / (D × 8)</code></pre>
+<p>Year 1 in small steps: 40 engineers × 30% adoption = 12 engineers using it. 12 × 6 tasks a day = 72 tasks a day. 72 × 220 days = 15,840 tasks a year. 15,840 × 9 minutes = 142,560 minutes. Divided by 60 = <strong>2,376 hours</strong>.</p>
+<p>FTE is a way to picture the hours: 2,376 hours divided by 1,760 working hours (220 days × 8) is 1.35 full-time engineers' worth of time. It is for reading only and is never turned into money by itself.</p>
+<h3>Step 3. From hours to money</h3>
+<p>Saved hours are not cash. Cash appears only if the time is redeployed to useful work or a cost actually goes away. The realization factor r is the share of saved time that does so.</p>
+<pre><code>V_y^time = H_y × C × r</code></pre>
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Hours released</th>
+<th>FTE</th>
+<th>Hours at full cost (H × C)</th>
+<th>Realized value (× r = 0.5)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2,376</td>
+<td>1.35</td>
+<td>₹35,64,000</td>
+<td>₹17,82,000</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4,356</td>
+<td>2.48</td>
+<td>₹65,34,000</td>
+<td>₹32,67,000</td>
+</tr>
+<tr>
+<td>3</td>
+<td>5,544</td>
+<td>3.15</td>
+<td>₹83,16,000</td>
+<td>₹41,58,000</td>
+</tr>
+</tbody>
+</table>
+<p>The tool never fills in r for you. It is the assumption that moves the answer most (see the section on the realization factor below).</p>
+<h2>Steps 4 to 6: cash flow, discounting and NPV</h2>
+<h3>Step 4. Other benefit lines</h3>
+<p>Any extra money benefit (avoided rework, avoided delay) is added to that year's value. The example has none, so the total value equals the time value.</p>
+<pre><code>V_y = V_y^time + Σ other benefit lines_y</code></pre>
+<p>Measured lines count in every scenario. Assumed lines are left out of the stress floor (step 9). Strategic benefits are never added here.</p>
+<h3>Step 5. Cash flow each year</h3>
+<p>Year 0 holds the one-time cost. Each later year holds the value minus the running cost.</p>
+<pre><code>CF_0 = -I   CF_y = V_y - R   (y = 1, 2, 3)</code></pre>
+<p>Example: CF0 = −₹25,00,000. CF1 = 17,82,000 − 8,00,000 = ₹9,82,000. CF2 = 32,67,000 − 8,00,000 = ₹24,67,000. CF3 = 41,58,000 − 8,00,000 = ₹33,58,000.</p>
+<h3>Step 6. Discount and add up: the NPV</h3>
+<p>A rupee in year 3 is worth less than a rupee today, because today's rupee could be earning the discount rate k. Each year's cash flow is divided by (1 + k) raised to the year number, and the results are added.</p>
+<pre><code>NPV = Σ[y=0..3] (CF_y) / ((1+k)^y) = -I + (CF_1) / (1.12) + (CF_2) / (1.12^2) + (CF_3) / (1.12^3)</code></pre>
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Cash flow</th>
+<th>Discount factor 1 / 1.12^y</th>
+<th>Present value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>−₹25,00,000</td>
+<td>1.000000</td>
+<td>−₹25,00,000</td>
+</tr>
+<tr>
+<td>1</td>
+<td>₹9,82,000</td>
+<td>0.892857</td>
+<td>₹8,76,786</td>
+</tr>
+<tr>
+<td>2</td>
+<td>₹24,67,000</td>
+<td>0.797194</td>
+<td>₹19,66,677</td>
+</tr>
+<tr>
+<td>3</td>
+<td>₹33,58,000</td>
+<td>0.711780</td>
+<td>₹23,90,158</td>
+</tr>
+<tr>
+<td><strong>NPV</strong></td>
+<td></td>
+<td></td>
+<td><strong>₹27,33,621</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Reading it: after earning the 12% required return on the money tied up, the case still leaves ₹27.3 lakh. A positive NPV means the case clears the required return. A negative NPV means it does not.</p>
+<p>Timing convention: cash flows fall at the end of each year, and year 0 is not discounted. The NPV formula itself is checked against Martin's chapter (section 35.3.1). The timing convention is standard practice, not something the chapter states.</p>
+<h2>Steps 7 and 8: payback and break-even adoption</h2>
+<h3>Step 7. Payback</h3>
+<p>Payback is the time until the money back has covered the money put in. It uses the plain cash flows, not the discounted ones, which is how Martin defines it (section 35.3).</p>
+<table>
+<thead>
+<tr>
+<th>After year</th>
+<th>Cash flow that year</th>
+<th>Running total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>−₹25,00,000</td>
+<td>−₹25,00,000</td>
+</tr>
+<tr>
+<td>1</td>
+<td>₹9,82,000</td>
+<td>−₹15,18,000</td>
+</tr>
+<tr>
+<td>2</td>
+<td>₹24,67,000</td>
+<td>+₹9,49,000</td>
+</tr>
+</tbody>
+</table>
+<p>The running total crosses zero during year 2. The fraction of year 2 needed is the amount still owed at the start of year 2, divided by that year's cash flow.</p>
+<pre><code>payback = (y - 1) + (|running total at end of year  y-1|) / (CF_y)
+= 1 + (15,18,000) / (24,67,000) = 1.62  years</code></pre>
+<p>Payback ignores the time value of money and everything after it happens. That is why NPV is the headline figure and payback is a supporting one. If the running total never reaches zero within 3 years, the tool says "not within 3 years".</p>
+<h3>Step 8. Break-even adoption</h3>
+<p>Question: how low can adoption fall before the NPV reaches exactly zero? The tool scales the whole adoption curve (30%, 55%, 70%) by one multiplier m and finds the m that gives NPV = 0.</p>
+<p>This has an exact answer, with no trial and error, because the time benefit is directly proportional to adoption. Double adoption and the time benefit doubles. Everything else (costs, other benefits) does not depend on adoption. So:</p>
+<pre><code>NPV(m) = -PV_cost + PV_other + m × PV_time = 0
+  ⇒  
+m = (PV_cost - PV_other) / (PV_time)</code></pre>
+<p>The three pieces for the example, each discounted at 12%:</p>
+<ul>
+<li>PV of cost = I + PV of run costs = 25,00,000 + 19,21,465 = ₹44,21,465</li>
+<li>PV of other benefits = ₹0</li>
+<li>PV of time benefit = 15,91,071 + 26,04,432 + 29,59,582 = ₹71,55,086 (the year 1, 2 and 3 values discounted)</li>
+</ul>
+<p>m = 44,21,465 ÷ 71,55,086 = <strong>0.618</strong>. The adoption curve can fall to 61.8% of the plan (18.5%, 34.0%, 43.3% in years 1 to 3) before the case stops paying. If the required adoption comes out above 100% in any year, the tool reports that break-even is not reachable.</p>
+<p>This step is this project's own algebra on the NPV formula. It is not taken from the source chapter.</p>
+<h2>Steps 9 and 10: scenarios and sensitivity</h2>
+<h3>Step 9. Stress floor, base and upside</h3>
+<p>Steps 1 to 6 are run three times. Only the assumed inputs change. Measured inputs stay exactly as entered.</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Stress floor</th>
+<th>Base</th>
+<th>Upside</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C, cost per hour</td>
+<td>1,200</td>
+<td>1,500</td>
+<td>1,800</td>
+</tr>
+<tr>
+<td>t1, AI-assisted minutes</td>
+<td>12</td>
+<td>8</td>
+<td>6</td>
+</tr>
+<tr>
+<td>v, verification minutes</td>
+<td>6</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>a1, a2, a3, adoption</td>
+<td>20%, 40%, 50%</td>
+<td>30%, 55%, 70%</td>
+<td>40%, 65%, 80%</td>
+</tr>
+<tr>
+<td>r, realization factor</td>
+<td>20%</td>
+<td>50%</td>
+<td>70%</td>
+</tr>
+<tr>
+<td>I, one-time cost</td>
+<td>35,00,000</td>
+<td>25,00,000</td>
+<td>20,00,000</td>
+</tr>
+<tr>
+<td>R, annual run cost</td>
+<td>12,00,000</td>
+<td>8,00,000</td>
+<td>6,00,000</td>
+</tr>
+<tr>
+<td>k, discount rate</td>
+<td>15%</td>
+<td>12%</td>
+<td>10%</td>
+</tr>
+</tbody>
+</table>
+<p>"Worst" depends on the input. A higher C helps, so its worst end is the low value. A higher t1 hurts, so its worst end is the high value.</p>
+<p>The floor shows the effect clearly. Net saving per task falls to 20 − (12 + 6) = 2 minutes. Hours released are only 352, 704 and 880. Value is 352 × 1,200 × 0.2 = ₹84,480 in year 1.</p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Net minutes saved</th>
+<th>Hours, years 1 to 3</th>
+<th>NPV</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stress floor</td>
+<td>2</td>
+<td>352 / 704 / 880</td>
+<td>−₹58,99,784 (−59.0 lakh)</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>9</td>
+<td>2,376 / 4,356 / 5,544</td>
+<td>₹27,33,621 (27.3 lakh)</td>
+</tr>
+<tr>
+<td>Upside</td>
+<td>12</td>
+<td>4,224 / 6,864 / 8,448</td>
+<td>₹1,64,91,281 (1.65 crore)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Share of benefit that survives.</strong> Take the present value of the benefit in the stress floor (₹3,40,086) and divide by the base (₹71,55,086). The answer is 4.75%, shown as 5%. Read it as: if everything uncertain goes wrong at once, only a twentieth of the expected benefit is left, so this case rests almost entirely on assumptions. It is not a probability. All-worst and all-best at once are extreme cases that bound the answer. They are not forecasts.</p>
+<h3>Step 10. Sensitivity: which assumption matters most</h3>
+<p>For each assumed input, the tool moves it from its low value to its high value while every other input stays at base, and records the NPV at each end. The bar length is the gap between them.</p>
+<pre><code>swing_i = |NPV(x_i = high) - NPV(x_i = low) |</code></pre>
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Input moved (others at base)</th>
+<th>NPV at low value</th>
+<th>NPV at high value</th>
+<th>Swing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>r: 20% to 70%</td>
+<td>−₹15,59,431</td>
+<td>₹55,95,656</td>
+<td>₹71,55,086</td>
+</tr>
+<tr>
+<td>2</td>
+<td>t1: 6 to 12 minutes</td>
+<td>₹43,23,640</td>
+<td>−₹4,46,417</td>
+<td>₹47,70,057</td>
+</tr>
+<tr>
+<td>3</td>
+<td>v: 2 to 6 minutes</td>
+<td>₹35,28,631</td>
+<td>₹3,48,592</td>
+<td>₹31,80,038</td>
+</tr>
+</tbody>
+</table>
+<p>The chart in the tool shows all ten assumed inputs this way. Two cautions. Moving one input at a time ignores combinations, which is why the stress floor exists. And the ranking depends on the ranges you typed: a wider range on an input makes its bar longer, whether or not the input truly matters.</p>
+<h2>Why the realization factor matters most</h2>
+<p>The same case, with only r changed. Everything else stays at base.</p>
+<table>
+<thead>
+<tr>
+<th>Realization factor r</th>
+<th>Realized value, year 3</th>
+<th>NPV</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20%</td>
+<td>₹16,63,200</td>
+<td>−₹15,59,431</td>
+</tr>
+<tr>
+<td>30.9% (break-even)</td>
+<td>₹25,70,000 approx.</td>
+<td>₹0</td>
+</tr>
+<tr>
+<td>50% (base)</td>
+<td>₹41,58,000</td>
+<td>₹27,33,621</td>
+</tr>
+<tr>
+<td>70%</td>
+<td>₹58,21,200</td>
+<td>₹55,95,656</td>
+</tr>
+</tbody>
+</table>
+<p>The break-even value comes from the same linear trick as step 8. NPV rises in a straight line with r, so the r that gives NPV = 0 is the base r scaled by cost over benefit.</p>
+<pre><code>r^* = r_base × (PV_cost - PV_other) / (PV_time) = 0.5 × (44,21,465) / (71,55,086) = 0.309</code></pre>
+<p>In words: this example pays back only if about 31% or more of the saved time turns into real value. At 20% it loses money, at 50% it earns ₹27.3 lakh. That is a larger swing than the AI tool's own speed (t1) produces over its whole range.</p>
+<p>The point for real use: an engineer saving 9 minutes does not add money to the company by itself. The case becomes real when someone commits to what the freed time is used for, such as clearing a backlog, taking on more customer work or avoiding a hire. Martin's chapter makes the same point from the other side: the benefit side of an investment is the part that is rarely measured, so projections rest on unsubstantiated assumptions.</p>
+<h2>What is checked, what is my own method, and what it does not do</h2>
+<p>Only the finance core is checked against a published source: Peter G. Martin, "Automation Benefits and Project Justifications", chapter 35, pages 441 to 453, of a handbook with the running header ABoK2005. The full book citation (editors, publisher) is still to be confirmed from the book itself. The rest is this project's own design, and the repo's METHOD.md labels it that way.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NPV = discounted inflows minus the initial investment (step 6)</td>
+<td>Checked, Martin section 35.3.1</td>
+</tr>
+<tr>
+<td>Payback = time for cumulative inflows to cover the investment (step 7)</td>
+<td>Checked, Martin section 35.3</td>
+</tr>
+<tr>
+<td>Lifecycle cost = price + engineering + installation + NPV of ongoing costs (the cost side)</td>
+<td>Checked, Martin section 35.4</td>
+</tr>
+<tr>
+<td>Counting running costs against the inflows</td>
+<td>Checked, with a caveat: Martin calls it the more complete method and says it is seldom done</td>
+</tr>
+<tr>
+<td>End-of-year timing, year 0 not discounted (step 6)</td>
+<td>Own method, standard practice</td>
+</tr>
+<tr>
+<td>Netting off verification time (step 1)</td>
+<td>Own method</td>
+</tr>
+<tr>
+<td>Realization factor (step 3)</td>
+<td>Own method</td>
+</tr>
+<tr>
+<td>Break-even adoption multiplier (step 8)</td>
+<td>Own method, exact algebra</td>
+</tr>
+<tr>
+<td>Stress floor, upside and sensitivity (steps 9 and 10)</td>
+<td>Own method</td>
+</tr>
+<tr>
+<td>IRR</td>
+<td>Not built. Martin defines it in section 35.3.2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What the model does not do.</strong> Knowing these limits matters as much as knowing the formulas.</p>
+<ul>
+<li>It treats adoption, time per task and cost as independent. In real life they move together.</li>
+<li>It stops at 3 years. Value or cost after year 3 is ignored.</li>
+<li>It uses one realization factor for the whole case, although real redeployment varies by team.</li>
+<li>It has no benefit decay. Martin reports that measured benefit tends to fall over a system's life when nobody tracks it. This is a candidate for a later version.</li>
+<li>It does not model project failure, tax, or inflation. The discount rate is taken as given.</li>
+<li>It never predicts how well any AI tool performs. Every performance figure is an input you type and tag.</li>
+<li>The 3.4 to 1 benefit-to-cost ratio in Martin's chapter is a best-practice result from a small sample. It is not used anywhere in the tool.</li>
+</ul>
+<h2>Cheat sheet: every formula in one place</h2>
+<p>Symbols: N engineers, C cost per hour, Q tasks per day, D working days, t0 baseline minutes, t1 AI minutes, v verification minutes, a adoption, r realization factor, I one-time cost, R annual run cost, k discount rate, y year (1 to 3).</p>
+<pre><code>1.  s = max(0,  t_0 - (t_1 + v))  — net minutes saved per task
+2.  H_y = (N   a_y   Q   D   s) / (60)  — hours released in year  y
+   FTE_y = (H_y) / (8D)  — capacity picture, not money
+3.  V_y^time = H_y   C   r  — realized value of saved time
+4.  V_y = V_y^time + Σ other benefit lines_y  — strategic benefits excluded
+5.  CF_0 = -I,   CF_y = V_y - R  — cash flow
+6.  NPV = Σ[y=0..3] (CF_y) / ((1+k)^y)  — headline figure
+7.  payback = (y-1) + (|cumulative_y-1|) / (CF_y)  — first year cumulative ≥ 0
+8.  m = (PV_cost - PV_other) / (PV_time)  — break-even multiplier on adoption
+   PV_cost = I + Σ_y (R) / ((1+k)^y)  — 
+9.  survives = (PV_benefit, stress floor) / (PV_benefit, base)  — share of benefit not resting on assumptions
+10.  swing_i = |NPV(x_i^high) - NPV(x_i^low)|  — one input at a time
+   r^* = r_base × (PV_cost - PV_other) / (PV_time)  — break-even realization factor</code></pre>
+<p>Example answers to check your understanding: s = 9 minutes. Year 1 hours = 2,376. Year 1 value = ₹17,82,000. NPV = ₹27,33,621. Payback = 1.62 years. Break-even adoption multiplier = 0.618. Break-even realization factor = 30.9%.</p>
+</main>
+<footer><p>This page documents the method behind the calculator. A decision aid, not a forecast.</p></footer>
+</div>
+</body></html>
