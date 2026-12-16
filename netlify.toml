@@ -1,0 +1,29 @@
+# Old Manager's Toolkit URLs now live under /tools/managers-toolkit/.
+# Send old links to the matching part of the new pages.
+[[redirects]]
+  from = "/tools/managers-toolkit.html"
+  to = "/tools/managers-toolkit/"
+  status = 301
+
+[[redirects]]
+  from = "/tools/beyond-the-toolkit.html"
+  to = "/tools/managers-toolkit/transformation-frameworks.html"
+  status = 301
+
+[[redirects]]
+  from = "/tools/managers-field-guide.html"
+  to = "/tools/managers-toolkit/templates-calculators.html"
+  status = 301
+
+# resume.html was removed. Its URL may be on a CV or in a message already
+# sent, so send it to the career page that covers the same ground.
+[[redirects]]
+  from = "/resume.html"
+  to = "/experience.html"
+  status = 301
+
+# Clean /tools URL serves the tools page.
+[[redirects]]
+  from = "/tools"
+  to = "/tools.html"
+  status = 200

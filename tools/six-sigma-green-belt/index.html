@@ -1,0 +1,1272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Six Sigma Green Belt Framework | Pratap Nayak</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="An interactive end-to-end Six Sigma Green Belt framework: DMAIC phases, tool finder, links to interactive tools, practice quiz and flashcards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout concept: an inspection-room reference manual. Cool grey sheets, one inspection-blue accent,
+   data in mono, a control-chart motif as the single hero visual. Sticky rail for navigation. */
+:root{
+  --bg:#F1F4F7; --surface:#FFFFFF; --surface-2:#E8EDF3; --ink:#0F1A25; --ink-2:#475667; --line:#CBD4DE;
+  --accent:#0F5BC4; --accent-ink:#FFFFFF; --accent-soft:#DDE9FA;
+  --good:#1B7F46; --good-soft:#DCF1E4; --warn:#8F6200; --warn-soft:#F7ECCF; --bad:#BF3B2B; --bad-soft:#F9DEDA;
+  --font-display:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r:6px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1319; --surface:#141C25; --surface-2:#1B2531; --ink:#E7EDF3; --ink-2:#9FADBB; --line:#2A3644;
+    --accent:#6DAEF0; --accent-ink:#08121C; --accent-soft:#16283D;
+    --good:#4CC380; --good-soft:#123223; --warn:#E0B04A; --warn-soft:#33290F; --bad:#EE7B6B; --bad-soft:#3A1A16;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1319; --surface:#141C25; --surface-2:#1B2531; --ink:#E7EDF3; --ink-2:#9FADBB; --line:#2A3644;
+  --accent:#6DAEF0; --accent-ink:#08121C; --accent-soft:#16283D;
+  --good:#4CC380; --good-soft:#123223; --warn:#E0B04A; --warn-soft:#33290F; --bad:#EE7B6B; --bad-soft:#3A1A16;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6;margin:0;padding-block:0 48px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:30}
+.wrap,.top-in{max-width:1152px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{font-family:var(--font-display);line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-0.01em}
+h1{font-size:clamp(2rem,5vw,3.25rem);font-weight:700}
+h2{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:600}
+h3{font-size:1.15rem;font-weight:600}
+h4{font-size:.95rem;font-weight:600}
+p{margin:0}
+a{color:var(--accent)}
+.mono{font-family:var(--font-mono)}
+.eyebrow{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.muted{color:var(--ink-2)}
+.small{font-size:.875rem}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:16px;min-height:56px}
+.brand{font-family:var(--font-display);font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand i{display:inline-block;width:10px;height:10px;background:var(--accent);border-radius:50%}
+.nav{display:flex;gap:2px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--ink-2);text-decoration:none;padding:8px 10px;border-radius:var(--r);font-size:.875rem;white-space:nowrap}
+.nav a:hover{background:var(--surface-2);color:var(--ink)}
+.pill{font-family:var(--font-mono);font-size:.75rem;border:1px solid var(--line);border-radius:99px;padding:4px 10px;white-space:nowrap;color:var(--ink-2);background:var(--surface)}
+.icon-btn{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:6px 10px;font-size:.8rem}
+.icon-btn:hover{background:var(--surface-2)}
+
+section{padding:64px 0 8px}
+.sec-head{display:flex;flex-direction:column;gap:8px;margin-bottom:28px;max-width:70ch}
+.sec-head p{color:var(--ink-2)}
+
+/* hero */
+.hero{padding-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.hero h1{margin:12px 0 16px}
+.lead{font-size:1.125rem;color:var(--ink-2);max-width:56ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:var(--r);padding:10px 16px;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-size:.95rem}
+.btn:hover{background:var(--surface-2)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.08);background:var(--accent)}
+.btn.small{padding:6px 12px;font-size:.85rem}
+.chart-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;min-width:0}
+.chart-card figcaption{font-size:.8rem;color:var(--ink-2);margin-top:8px}
+.chart-card svg{width:100%;height:auto;display:block}
+.stats{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+.stat b{font-family:var(--font-mono);font-size:1.5rem;font-weight:500;display:block;line-height:1.2}
+.stat span{font-size:.8rem;color:var(--ink-2)}
+
+/* generic cards and grids */
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;min-width:0}
+.card h3{margin-bottom:8px}
+.card p+p{margin-top:8px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);background:var(--surface-2);font-weight:500}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-family:var(--font-mono);font-size:.7rem;padding:2px 7px;border-radius:99px;background:var(--accent-soft);color:var(--accent);margin-right:4px}
+.tag.k{background:var(--surface-2);color:var(--ink-2)}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative}
+.node{background:var(--surface);border:1px solid var(--line);padding:18px 16px;text-align:left;border-radius:0;display:flex;flex-direction:column;gap:8px;min-width:0;position:relative}
+.node:first-child{border-radius:var(--r) 0 0 var(--r)}
+.node:last-child{border-radius:0 var(--r) var(--r) 0}
+.node+.node{margin-left:-1px}
+.node:hover{background:var(--accent-soft);border-color:var(--accent);z-index:1}
+.node .ltr{font-family:var(--font-display);font-size:2.4rem;font-weight:700;line-height:1;color:var(--accent)}
+.node .nm{font-weight:600}
+.node .ds{font-size:.82rem;color:var(--ink-2)}
+.node .out{font-family:var(--font-mono);font-size:.7rem;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:8px;margin-top:auto}
+.loop{display:flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:.75rem;color:var(--ink-2);margin-top:10px}
+.loop::before,.loop::after{content:"";flex:1;border-top:1px dashed var(--line)}
+
+/* tabs */
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:thin}
+.tab{border:1px solid transparent;border-bottom:0;background:transparent;padding:10px 16px;border-radius:var(--r) var(--r) 0 0;color:var(--ink-2);font-weight:500;white-space:nowrap;display:flex;gap:8px;align-items:baseline}
+.tab b{font-family:var(--font-display);font-size:1.1rem}
+.tab:hover{background:var(--surface-2)}
+.tab[aria-selected="true"]{background:var(--surface);border-color:var(--line);color:var(--ink);margin-bottom:-1px;padding-bottom:11px}
+.tab[aria-selected="true"] b{color:var(--accent)}
+.panel{background:var(--surface);border:1px solid var(--line);border-top:0;border-radius:0 0 var(--r) var(--r);padding:28px;min-width:0}
+.panel-head{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;margin-bottom:12px}
+.panel-head .big{font-family:var(--font-display);font-size:3rem;font-weight:700;color:var(--accent);line-height:1}
+.panel-cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;margin-top:24px}
+.panel h4{margin:0 0 8px;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);font-weight:500}
+.stack{display:flex;flex-direction:column;gap:20px;min-width:0}
+ul.plain{margin:0;padding-left:1.1em}
+ul.plain li{margin:4px 0}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r);cursor:pointer;background:var(--bg)}
+.checks label:hover{border-color:var(--accent)}
+.checks input{margin-top:5px;accent-color:var(--accent);width:16px;height:16px;flex:none}
+.checks input:checked+span{color:var(--ink-2);text-decoration:line-through;text-decoration-color:var(--line)}
+.bar{height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+.case{background:var(--accent-soft);border-radius:var(--r);padding:16px 18px}
+.case h4{color:var(--accent)}
+.case p{font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:5px 12px;font-size:.85rem;color:var(--ink)}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tool-detail{margin-top:12px;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;background:var(--bg);font-size:.92rem}
+.tool-detail dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:8px 0 0}
+.tool-detail dt{font-family:var(--font-mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2);padding-top:3px}
+.tool-detail dd{margin:0}
+
+/* tool finder */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-bottom:16px}
+.toolbar .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.search{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:8px 12px;min-width:min(100%,220px);flex:1;max-width:340px}
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.tool-card h3{font-size:1rem}
+.tool-card p{font-size:.88rem;color:var(--ink-2)}
+.tool-card .ex{font-size:.82rem;border-top:1px dashed var(--line);padding-top:8px;color:var(--ink)}
+.count{font-family:var(--font-mono);font-size:.8rem;color:var(--ink-2);margin-bottom:12px}
+
+/* chooser */
+.chooser{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.q-label{font-size:.9rem;font-weight:600}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:var(--r);padding:9px 12px;font-size:.92rem}
+.opt:hover{border-color:var(--accent)}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.result{border-left:4px solid var(--accent);background:var(--accent-soft);padding:14px 16px;border-radius:0 var(--r) var(--r) 0}
+.result b.t{font-family:var(--font-display);font-size:1.2rem;display:block;margin-bottom:6px}
+.result dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:.9rem}
+.result dt{font-family:var(--font-mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2);padding-top:3px}
+.result dd{margin:0}
+
+/* calculators */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;align-content:start}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label{font-size:.78rem;color:var(--ink-2)}
+.field input,.field select{border:1px solid var(--line);background:var(--bg);border-radius:var(--r);padding:8px 10px;width:100%;min-width:0;font-family:var(--font-mono);font-size:.9rem}
+.field input:focus,.field select:focus{border-color:var(--accent)}
+.out{display:flex;flex-direction:column;gap:12px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;min-width:0}
+.kpi span{display:block;font-size:.72rem;color:var(--ink-2);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.06em}
+.kpi b{font-family:var(--font-mono);font-size:1.35rem;font-weight:500;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kpi.good{border-color:var(--good);background:var(--good-soft)}
+.kpi.warn{border-color:var(--warn);background:var(--warn-soft)}
+.kpi.bad{border-color:var(--bad);background:var(--bad-soft)}
+.verdict{font-size:.92rem;border-radius:var(--r);padding:10px 14px;background:var(--surface-2)}
+.verdict.good{background:var(--good-soft);color:var(--ink)}
+.verdict.warn{background:var(--warn-soft)}
+.verdict.bad{background:var(--bad-soft)}
+.note{font-size:.82rem;color:var(--ink-2)}
+.fmea-in{width:64px;border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:5px 6px;font-family:var(--font-mono)}
+.fmea-name{width:100%;min-width:160px;border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:5px 8px}
+.rpn{font-family:var(--font-mono);font-weight:500}
+.rpn-bar{height:6px;background:var(--surface-2);border-radius:99px;margin-top:4px;min-width:60px}
+.rpn-bar i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+.rpn-bar i.hi{background:var(--bad)}
+.rpn-bar i.mid{background:var(--warn)}
+.del{border:0;background:transparent;color:var(--ink-2);font-size:1.1rem;line-height:1;padding:4px 8px;border-radius:4px}
+.del:hover{background:var(--bad-soft);color:var(--bad)}
+.sub-calc{border-top:1px dashed var(--line);padding-top:16px;margin-top:16px}
+.sub-calc:first-child{border-top:0;margin-top:0;padding-top:0}
+
+/* quiz & cards */
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;min-width:0}
+.quiz-setup{display:flex;flex-wrap:wrap;gap:14px;align-items:end}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;font-family:var(--font-mono);font-size:.8rem;color:var(--ink-2)}
+.qtext{font-family:var(--font-display);font-size:1.25rem;font-weight:500;margin-bottom:16px;line-height:1.35}
+.ans{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:1px solid var(--line);background:var(--bg);border-radius:var(--r);padding:12px 14px;margin-bottom:8px}
+.ans:hover:not(:disabled){border-color:var(--accent)}
+.ans .l{font-family:var(--font-mono);font-weight:500;color:var(--ink-2);flex:none}
+.ans.right{border-color:var(--good);background:var(--good-soft)}
+.ans.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.ans:disabled{cursor:default;color:var(--ink)}
+.explain{margin-top:14px;border-left:4px solid var(--accent);padding:10px 14px;background:var(--accent-soft);border-radius:0 var(--r) var(--r) 0;font-size:.95rem}
+.qfoot{display:flex;justify-content:space-between;gap:12px;margin-top:16px;align-items:center;flex-wrap:wrap}
+.score-big{font-family:var(--font-mono);font-size:3rem;font-weight:500;line-height:1}
+.deck{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+.flash{width:100%;min-height:220px;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;justify-content:center;gap:10px;text-align:left;box-shadow:0 1px 0 var(--line)}
+.flash:hover{border-color:var(--accent)}
+.flash .term{font-family:var(--font-display);font-size:1.7rem;font-weight:600}
+.flash .def{font-size:1.05rem}
+.flash .hint{font-family:var(--font-mono);font-size:.75rem;color:var(--ink-2)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.gl{max-height:420px;overflow-y:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.gl div{padding:10px 14px;border-bottom:1px solid var(--line);font-size:.9rem}
+.gl div:last-child{border-bottom:0}
+.gl b{font-family:var(--font-display)}
+
+/* plan */
+.meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.meter{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.meter b{font-family:var(--font-mono);font-size:1.5rem;font-weight:500}
+.meter .bar{margin:8px 0 6px}
+.phase-rows{display:grid;gap:10px}
+.prow{display:grid;grid-template-columns:110px minmax(0,1fr) 90px;gap:12px;align-items:center;font-size:.9rem}
+.prow .n{font-family:var(--font-mono);font-size:.8rem;text-align:right}
+footer{margin-top:72px;padding-top:24px;border-top:1px solid var(--line);font-size:.85rem;color:var(--ink-2);display:grid;gap:12px}
+footer ul{margin:0;padding-left:1.1em}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:28px}
+  .flow{grid-template-columns:minmax(0,1fr)}
+  .node,.node:first-child,.node:last-child{border-radius:0}
+  .node:first-child{border-radius:var(--r) var(--r) 0 0}
+  .node:last-child{border-radius:0 0 var(--r) var(--r)}
+  .node+.node{margin-left:0;margin-top:-1px}
+  .node{flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap}
+  .node .out{width:100%}
+  .panel-cols,.calc,.deck{grid-template-columns:minmax(0,1fr)}
+  .panel{padding:18px}
+  .pill.hide-s{display:none}
+  .prow{grid-template-columns:90px minmax(0,1fr) 70px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+
+.kit-phase{margin:26px 0 12px;font-size:1.05rem}
+.kit-links{font-size:.85rem;margin-top:8px}
+.kit-links a{font-weight:600}
+.kit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.kit-card{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;text-decoration:none;color:var(--ink)}
+.kit-card:hover{border-color:var(--accent)}
+.kit-card h3{font-size:1.02rem}
+.kit-card p{font-size:.88rem;color:var(--ink-2)}
+.back-link{font-family:var(--font-mono);font-size:.78rem;color:var(--ink-2);text-decoration:none;white-space:nowrap;margin-left:4px}.back-link:hover{color:var(--accent)}@media (max-width:640px){.back-link{display:none}}
+</style>
+
+<header class="top"><div class="top-in">
+  <a class="brand" href="#top"><i></i>Green Belt Framework</a><a class="back-link" href="../../index.html#tools">← Home</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#framework">Framework</a><a href="#phases">Phases</a><a href="#finder">Tool finder</a><a href="#interactive">Hands-on</a><a href="#practice">Practice</a><a href="#cards">Flashcards</a><a href="#plan">Study plan</a>
+  </nav>
+  <span class="pill hide-s" id="progressPill" title="Your checklist, quiz and flashcard progress, stored in this browser">Progress 0%</span>
+  <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch colour theme">Theme</button>
+</div></header>
+<div class="wrap">
+<main id="top">
+<section class="hero" style="padding-top:40px">
+  <div>
+    <span class="eyebrow">Six Sigma Green Belt · interactive reference</span>
+    <h1>From a vague problem to a controlled process</h1>
+    <p class="lead">One page that walks through the whole Green Belt body of knowledge: DMAIC phase by phase, the tool for each question, links to hands-on tools, and practice to test yourself. Follow one running example: chipped cutting-tool inserts.</p>
+    <div class="cta">
+      <a class="btn primary" href="#framework">Start with the framework</a>
+      <a class="btn" href="#practice">Take a practice quiz</a>
+    </div>
+  </div>
+  <figure class="chart-card" style="margin:0">
+    <svg id="heroChart" viewBox="0 0 640 300" role="img" aria-label="Control chart of chipped insert rate by week, dropping after the improvement"></svg>
+    <figcaption id="heroCap"></figcaption>
+  </figure>
+</section>
+<div class="stats" id="stats"></div>
+
+<section id="framework">
+  <div class="sec-head"><span class="eyebrow">The framework</span><h2>DMAIC on one page</h2>
+  <p>Each phase has one job and ends with a tollgate: a review where the sponsor decides whether to move on. Select a phase to open its detail.</p></div>
+  <div class="flow" id="flow"></div>
+  <div class="loop">control feeds back into the next improvement cycle</div>
+  <div class="grid g2" style="margin-top:28px">
+    <div class="card"><h3>How the three ideas fit</h3>
+      <p><b>Six Sigma</b> reduces variation, so the process hits the target consistently. <b>Lean</b> removes waste and waiting, so value flows faster. <b>DMAIC</b> is the project method that applies both to an existing process.</p>
+      <p>Common order of attack: stabilise and remove waste first (5S, standard work, flow), then reduce variation with statistics.</p>
+      <p class="note">New process or product instead? Use DMADV (Define, Measure, Analyze, Design, Verify).</p></div>
+    <div class="card"><h3>Y = f(X), the core idea</h3>
+      <p>Every result (Y) is produced by inputs and conditions (X’s). Chip-free edges (Y) depend on pressing, sintering, honing, coating and handling (X’s). Most of the variation in Y comes from a vital few X’s.</p>
+      <p>Define picks the Y. Measure proves you can measure it. Analyze finds the vital few X’s. Improve sets them. Control keeps them there.</p></div>
+  </div>
+</section>
+
+<section id="phases">
+  <div class="sec-head"><span class="eyebrow">Phase by phase</span><h2>Purpose, questions, deliverables, pitfalls</h2>
+  <p>Tick deliverables as you master them. The running case shows each phase with an illustrative plant example (invented numbers).</p></div>
+  <div class="tabs" role="tablist" id="phaseTabs" aria-label="Phases"></div>
+  <div class="panel" id="phasePanel" role="tabpanel"></div>
+</section>
+
+<section id="finder">
+  <div class="sec-head"><span class="eyebrow">Tool finder</span><h2>Pick the right tool for the question</h2>
+  <p>Filter the toolbox by phase and type, or answer two questions to choose a hypothesis test or a control chart.</p></div>
+  <div class="grid g2" style="margin-bottom:28px" id="choosers"></div>
+  <div class="toolbar">
+    <div class="grp" id="fPhase" aria-label="Filter by phase"></div>
+    <div class="grp" id="fKind" aria-label="Filter by type"></div>
+    <input class="search" id="fSearch" type="search" placeholder="Search tools" aria-label="Search tools">
+  </div>
+  <div class="count" id="toolCount"></div>
+  <div class="grid g3" id="toolGrid"></div>
+</section>
+
+<section id="interactive">
+  <div class="sec-head"><span class="eyebrow">Hands-on tools</span><h2>Open the working versions</h2>
+  <p>Each tool below opens as its own page in the Green Belt Toolkit on GitHub, with worked example values already filled in and a button to reset them. Change any number and the result updates. Every card in the tool finder above links to its matching page; a few of those pages are calculators, such as Gage R&R and process capability.</p></div>
+  <div id="kitGrid"></div>
+  <p class="note" style="margin-top:16px"><a id="kitAll" href="#" target="_blank" rel="noopener">Open the full toolkit</a>, which also holds the calculators.</p>
+</section>
+
+<section id="practice">
+  <div class="sec-head"><span class="eyebrow">Practice</span><h2>Test yourself</h2>
+  <p id="quizIntro"></p></div>
+  <div class="quiz" id="quiz"></div>
+</section>
+
+<section id="cards">
+  <div class="sec-head"><span class="eyebrow">Flashcards and glossary</span><h2>Learn the vocabulary</h2>
+  <p>Flip a card, then mark whether you knew it. Cards you miss come back first.</p></div>
+  <div class="deck">
+    <div>
+      <div class="toolbar"><div class="grp" id="cardPhase" aria-label="Deck"></div></div>
+      <div id="flashArea"></div>
+    </div>
+    <div>
+      <input class="search" id="glSearch" type="search" placeholder="Search the glossary" aria-label="Search glossary" style="max-width:none;width:100%;margin-bottom:10px">
+      <div class="gl" id="glList" tabindex="0" aria-label="Glossary"></div>
+    </div>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="sec-head"><span class="eyebrow">Study plan and progress</span><h2>Plan the weeks, track readiness</h2>
+  <p>Progress is stored only in this browser. Nothing is sent anywhere.</p></div>
+  <div class="meters" id="meters"></div>
+  <div class="grid g2" style="margin-top:20px">
+    <div class="card"><h3>Quiz mastery by phase</h3><div class="phase-rows" id="phaseRows" style="margin-top:12px"></div></div>
+    <div class="card"><h3>Build a schedule</h3>
+      <div class="fields" style="margin:12px 0">
+        <div class="field"><label for="planWeeks">Weeks until the exam</label><select id="planWeeks"><option>4</option><option selected>6</option><option>8</option><option>10</option><option>12</option></select></div>
+        <div class="field"><label for="planHours">Study hours per week</label><input id="planHours" type="number" min="2" max="40" step="1" value="6"></div>
+      </div>
+      <p class="note">Hours are split across phases using a suggested weighting (Analyze and Measure get the most), and the last weeks are kept for mixed practice and a full mock. Each session: about 40% reading, 40% practice, 20% recall from memory.</p>
+    </div>
+  </div>
+  <div class="tbl-wrap" style="margin-top:16px"><table><thead><tr><th style="width:90px">Week</th><th>Focus</th><th class="num" style="width:90px">Hours</th></tr></thead><tbody id="planBody"></tbody></table></div>
+  <div class="acts"><button class="btn small" id="resetBtn" type="button">Reset my progress</button></div>
+</section>
+
+<footer>
+  <div><b>Sources and use.</b> Written as an original study guide. Structure and vocabulary follow the common Six Sigma Green Belt body of knowledge; the worked example and all figures in it are invented for teaching. Practice questions are original, not exam questions.</div>
+  <div><b>Good references:</b>
+    <ul>
+      <li>Munro, Maio, Nawaz, Ramu, Zrymiak. <i>The ASQ Certified Six Sigma Green Belt Handbook.</i> ASQ Quality Press.</li>
+      <li>Ramu (ed.). <i>The ASQ Certified Six Sigma Yellow Belt Handbook</i>, 2nd ed. ASQExcellence, 2022.</li>
+      <li>Pyzdek. <i>The Six Sigma Handbook.</i> McGraw-Hill.</li>
+      <li>Council for Six Sigma Certification. <i>Six Sigma: A Complete Step-by-Step Guide.</i> 2018.</li>
+      <li>Evans and Lindsay. <i>An Introduction to Six Sigma and Process Improvement.</i> Cengage.</li>
+    </ul></div>
+  <div>Not affiliated with or endorsed by ASQ, IASSC or any certifying body. Check your certifier’s current body of knowledge and exam rules before you sit the exam.</div>
+</footer>
+</main>
+</div>
+<script>
+/* ---------- DATA ---------- */
+var PHASES = [
+  { code: 'O', name: 'Foundations', short: 'Foundations', tag: 'Why Six Sigma exists, how it thinks, who does what.',
+    purpose: 'Six Sigma is a data-driven way to cut variation and defects so a process reliably meets customer requirements. Lean removes waste and delay from the same process. A Green Belt applies both inside a project team, on a defined problem, usually part-time alongside a regular job.',
+    questions: ['What is the customer-facing result (Y) and which inputs (X) drive it?', 'Is this a variation problem, a waste problem, or both?', 'Is the process an existing one (DMAIC) or a new design (DMADV)?', 'What is the cost of poor quality, and who pays it?'],
+    deliverables: ['Explain Y = f(X) with an example from your own work', 'Convert between DPMO, yield and sigma level', 'Name the eight Lean wastes and spot each one in a process', 'Describe the Green Belt, Black Belt, Champion and Sponsor roles', 'Describe the stages of team development and a fix for each problem stage', 'Sort a list of costs into prevention, appraisal, internal and external failure'],
+    pitfalls: ['Treating Six Sigma as only statistics and ignoring the customer and the people side', 'Running Lean and Six Sigma as rival programs instead of one toolkit', 'Memorising the 1.5σ shift without knowing it is a convention'],
+    kase: 'A cutting-tool plant sees coated carbide inserts rejected at final inspection for edge chipping. Management asks for “better quality”. The Foundations step turns that into a process question: the output is chip-free edges (Y), and the inputs are powder, pressing, sintering, edge honing, coating and handling (X’s). The cost of poor quality is internal failure: scrap and rework before shipment.' },
+  { code: 'D', name: 'Define', short: 'Define', tag: 'What is the problem, for whom, and why now?',
+    purpose: 'Agree on the problem, the customer requirement behind it, the scope and the business case, before anyone collects data. Define stops teams from solving the wrong problem well.',
+    questions: ['Who is the customer, and what do they require (the CTQ)?', 'What is the problem, in measurable terms, and how large is the gap?', 'What is in scope and out of scope?', 'What is the business case, and who sponsors it?', 'Who must support the project, and who may resist?'],
+    deliverables: ['Problem statement with baseline, gap and time frame, with no solution in it', 'SMART goal and timeline', 'Scope: in, out, boundaries, constraints', 'Voice of the customer captured and translated into CTQs', 'SIPOC drawn and agreed with the process owner', 'Team, sponsor sign-off, stakeholder map and communication plan'],
+    pitfalls: ['Writing the solution into the problem (“install a new honing machine”)', 'Scope so wide the project cannot finish in 3 to 6 months', 'No sponsor, so no resources the first time you meet resistance'],
+    kase: 'Problem statement: “Between January and June, 4.8% of Line 3 inserts failed final inspection for edge chipping, against a target of 1.5%.” The CTQ comes from customer complaints: no edge chip larger than 0.05 mm at 20× magnification. The charter sets a six-month goal of 1.5% or lower, scopes the project from sintered blank to final inspection, and names the plant manager as sponsor. The SIPOC fixes the boundary before any mapping begins.' },
+  { code: 'M', name: 'Measure', short: 'Measure', tag: 'How does the process perform today, and can we trust the data?',
+    purpose: 'Establish current performance with measurements you can trust. Map the real process, define exactly what is measured, validate the measurement system, then compute a baseline.',
+    questions: ['What exactly is measured, by whom, how (operational definition)?', 'Is the measurement system good enough (gage R&R, attribute agreement)?', 'What is the baseline: mean, spread, defect rate, sigma level, capability?', 'Is the process stable in time?', 'How does the work actually flow today?'],
+    deliverables: ['As-is process map with value-adding and non-value-adding steps marked', 'Data collection plan with operational definitions and sampling', 'MSA completed and acceptable (gage R&R or attribute agreement)', 'Baseline: DPMO and sigma level, Cp/Cpk or Pp/Ppk, run chart or control chart', 'Data checked for stability and, where needed, normality', 'Problem statement and goal restated in measured units'],
+    pitfalls: ['Trusting a gauge nobody validated', 'Convenience sampling instead of representative or rational subgroups', 'Computing capability on an unstable process'],
+    kase: 'The first gage R&R on chip size shows 38% of total variation comes from the measurement system, mostly between inspectors. A magnifier fixture and a photographic reference standard bring it to 12%. Only then does the team collect 12 weeks of data: 48 chipped inserts per 1,000, a yield of 95.2%, which is about 3.2σ. The run chart looks stable, so the baseline is meaningful.' },
+  { code: 'A', name: 'Analyze', short: 'Analyze', tag: 'Which few causes really drive the problem?',
+    purpose: 'Find and prove the vital few root causes (the X’s) that drive the Y, with data and statistical evidence rather than opinion.',
+    questions: ['Where does the problem concentrate (stratify, Pareto)?', 'What are the potential causes (fishbone, 5 Whys, FMEA)?', 'Which causes are statistically and practically significant?', 'Where is time and value lost (waste, delay, rework)?', 'Which X’s will we act on?'],
+    deliverables: ['Stratified data and a Pareto of defect categories', 'Cause-and-effect brainstorm and a prioritised list of suspects', 'Hypotheses stated and tested with the right test (p-value, effect size, confidence interval)', 'Root causes validated with data', 'Value stream and waste analysis showing delays and rework', 'FMEA of key failure modes with RPN or action priority'],
+    pitfalls: ['Mistaking correlation for causation', 'Using the wrong test or skipping assumption checks', 'Stopping at the first plausible cause'],
+    kase: 'A Pareto shows 70% of chips occur on two insert geometries. The fishbone lists 22 suspects; the team ranks them and tests three. A one-way ANOVA on edge-hone radius across three honing stations gives p = 0.003: station C hones with a smaller radius. A scatter plot of chip rate against furnace load shows no relationship (r = 0.1), so that suspect is dropped. Two vital few remain: hone radius variation and handling between hone and coat.' },
+  { code: 'I', name: 'Improve', short: 'Improve', tag: 'What change fixes the causes, and does it work?',
+    purpose: 'Generate, test and select solutions that remove the validated root causes. Prove with data that the Y improves, then plan implementation, including the people side.',
+    questions: ['What solutions address each root cause?', 'Which solution best balances impact, cost, effort and risk?', 'Which settings of the X’s give the best Y (DOE)?', 'Does a pilot confirm the improvement?', 'What could go wrong with the new process (FMEA)?'],
+    deliverables: ['Solution options evaluated against weighted criteria', 'DOE or structured trials identifying best settings', 'Pilot with before/after data and statistical confirmation', 'FMEA on the new process and mistake-proofing added', 'Cost-benefit and implementation plan', 'Training and communication plan for the people affected'],
+    pitfalls: ['Rolling out without a pilot', 'Changing many factors at once without structure (use DOE)', 'Ignoring resistance and training needs'],
+    kase: 'A 2×2×2 factorial DOE varies hone time, brush pressure and media grade. Hone time and its interaction with pressure matter most; the best setting cuts chip rate in the trial from 4.8% to 1.4%. A fixture that holds inserts apart between hone and coat removes handling damage (a poka-yoke). The pilot on one line confirms 1.3% with a two-sample test, and the FMEA RPN for “edge damage in transit” drops from 252 to 42.' },
+  { code: 'C', name: 'Control', short: 'Control', tag: 'How do we keep the gain, and hand it over?',
+    purpose: 'Lock in the improvement so the process stays at the new level, give the owner the tools to manage it, and close the project formally.',
+    questions: ['Which X’s and Y must be monitored, how often, by whom?', 'What signals mean “act”, and what is the reaction?', 'Are procedures, training and documents updated?', 'Is the new capability proven and the benefit validated?', 'Who owns the process from now on?'],
+    deliverables: ['Control plan with what, how, how often, who and reaction plan', 'Control charts on key X’s and Y, and operators trained to read them', 'Updated SOPs, standard work and training records', 'Capability re-measured on the improved process', 'Financial benefit confirmed with finance; lessons learned recorded', 'Handover to process owner and formal project closure'],
+    pitfalls: ['Declaring victory at the pilot', 'Charts that nobody reacts to', 'No named owner once the project team disbands'],
+    kase: 'An individuals chart tracks hone radius every shift, with a reaction plan: stop, check the dressing tool, re-measure ten inserts. Chip rate holds at about 1.2% for six months. The control plan, standard work and training records are updated, finance validates the saving, and the plant manager’s team takes over the charts. The project closes with documented lessons learned.' }
+];
+
+/* kind: Management, Graphical, Statistical, Lean */
+var TOOLS = [
+  ['Project charter', 'D', 'Management', 'A one-page statement of problem, goal, scope, business case, team and timeline.', 'At project start, and at every tollgate review.', 'Goal: cut chipping scrap from 4.8% to 1.5% in six months.'],
+  ['SIPOC', 'D', 'Graphical', 'High-level map of Suppliers, Inputs, Process, Outputs and Customers.', 'When scope is fuzzy, before detailed mapping.', 'Powder supplier, press, sinter, hone, coat, inspect, customer.'],
+  ['Voice of the customer', 'D', 'Management', 'Collecting needs through interviews, surveys, complaints and warranty data.', 'Before setting goals; refresh when requirements change.', 'Complaint logs show chipped edges on first use.'],
+  ['CTQ tree', 'D', 'Graphical', 'Breaks a broad need into specific, measurable requirements.', 'After VOC, to define the Y metric.', '“Reliable tool” becomes no chip over 0.05 mm at 20×.'],
+  ['Kano model', 'D', 'Graphical', 'Classifies features as must-be, performance or delighters.', 'Prioritising requirements.', 'Chip-free edges are must-be; a wear indicator could delight.'],
+  ['Stakeholder analysis', 'D', 'Management', 'Maps influence and support to plan engagement.', 'Early, then update each phase.', 'High-influence, skeptical production manager gets early involvement.'],
+  ['Prioritisation matrix', 'DI', 'Management', 'Scores options against weighted criteria.', 'Choosing a project, or later a solution.', 'Score three scrap issues on savings, effort and customer impact.'],
+  ['Is / Is-not analysis', 'D', 'Management', 'Defines what, where, when and how much the problem is and is not.', 'Narrowing a vague problem.', 'Chipping on grade X, not grade Y; only on night shift.'],
+  ['Cost of poor quality', 'D', 'Management', 'Quantifies money lost to scrap, rework, returns and extra inspection.', 'Building the business case.', '576 rejects a month multiplied by the unit cost.'],
+  ['Gantt chart and activity network', 'D', 'Management', 'Schedules tasks, dependencies and the critical path.', 'Planning and tracking the project.', 'Plan MSA before baseline data collection starts.'],
+  ['Process map (flowchart, swim lane)', 'M', 'Graphical', 'Step-by-step picture of how work really flows and who does it.', 'Understanding the current state.', 'Swim lane from hone station to coating to inspection.'],
+  ['Value stream map', 'MA', 'Lean', 'Maps material and information flow with cycle time, wait and inventory.', 'Seeing lead time and delay across the whole stream.', 'Insert waits two days in WIP between hone and coat.'],
+  ['Data collection plan', 'M', 'Management', 'Specifies what, how, where, when, who and sample size for data.', 'Before collecting any data.', 'Inspect 100 inserts per lot per shift using the new fixture.'],
+  ['Operational definition', 'M', 'Management', 'An exact rule for how a metric is measured.', 'Whenever two people could judge differently.', 'A chip is visible edge loss over 0.05 mm at 20×.'],
+  ['Sampling', 'MC', 'Statistical', 'Selecting representative data, by random, stratified or rational subgroup methods.', 'Planning data collection and control charts.', 'Five consecutive inserts per hour form one subgroup.'],
+  ['Gage R&R (MSA)', 'M', 'Statistical', 'Splits variation into repeatability, reproducibility and part-to-part.', 'Before trusting continuous measurement data.', 'Chip size readings: 38% GRR, fixed to 12%.'],
+  ['Attribute agreement analysis', 'M', 'Statistical', 'Checks that inspectors agree with each other and with a standard on pass/fail calls.', 'When data are judgments, not readings.', 'Three inspectors rate 50 inserts twice; kappa is computed.'],
+  ['Check sheet', 'M', 'Graphical', 'Simple form for recording counts as events happen.', 'Collecting defect counts by type, shift or machine.', 'Tally chips by location on the edge.'],
+  ['Histogram', 'MA', 'Graphical', 'Shows the shape, centre and spread of a data set.', 'Looking at distribution and comparing with spec limits.', 'Hone radius distribution against its limits.'],
+  ['Run chart', 'MA', 'Graphical', 'Plots data in time order to reveal shifts, trends and cycles.', 'First look at any process over time.', 'Weekly chip rate over 12 weeks.'],
+  ['Descriptive statistics', 'M', 'Statistical', 'Mean, median, standard deviation, range, skew.', 'Summarising any data set.', 'Mean hone radius 31 µm, standard deviation 2.4 µm.'],
+  ['Normality check', 'MA', 'Statistical', 'Probability plot or test for whether data are roughly normal.', 'Before capability indices or t-tests.', 'Points follow the line on a normal probability plot.'],
+  ['Process capability (Cp, Cpk, Pp, Ppk)', 'MC', 'Statistical', 'Compares process spread and centring with specification limits.', 'After the process is stable, to baseline and to confirm gains.', 'Cpk of 0.8 before, 1.5 after.'],
+  ['DPMO and sigma level', 'M', 'Statistical', 'Defect rate per million opportunities, expressed as a sigma level.', 'Baselining and comparing different processes.', '48,000 DPMO is about 3.2σ.'],
+  ['Pareto chart', 'MA', 'Graphical', 'Ranked bars with a cumulative line to find the vital few.', 'Choosing where to focus.', 'Two geometries cause 70% of chips.'],
+  ['Cause-and-effect diagram', 'A', 'Graphical', 'Organises potential causes under categories such as Man, Machine, Method, Material, Measurement, Environment.', 'Team brainstorming of suspects.', 'Hone media, brush wear, dressing frequency, handling.'],
+  ['5 Whys', 'A', 'Management', 'Repeated “why” questions to move from symptom to cause.', 'Quick drill-down, then confirm with data.', 'Chip, so hone radius off, so brush worn, so no change rule.'],
+  ['Scatter plot and correlation', 'A', 'Statistical', 'Shows the relationship between two continuous variables; r measures linear strength.', 'Screening X’s against Y.', 'Chip rate against furnace load: r = 0.1.'],
+  ['Regression', 'A', 'Statistical', 'Models Y as a function of one or more X’s.', 'Quantifying an X–Y relationship and predicting.', 'Tool life against cutting speed, R² = 0.82.'],
+  ['Hypothesis tests (t, ANOVA, chi-square)', 'A', 'Statistical', 'Tests whether an observed difference is bigger than chance.', 'Proving a cause or confirming an improvement.', 'ANOVA across three honing stations, p = 0.003.'],
+  ['Confidence intervals', 'AI', 'Statistical', 'A range likely to contain the true value of a parameter.', 'Reporting size and uncertainty of an effect.', 'Station C is 0.4 to 1.1 µm smaller (95% CI).'],
+  ['Box plot and multi-vari chart', 'A', 'Graphical', 'Compares groups, and separates within-piece, piece-to-piece and time-to-time variation.', 'Locating the family of the biggest variation source.', 'Variation is mainly between stations, not within.'],
+  ['FMEA', 'AI', 'Management', 'Scores failure modes by severity, occurrence and detection to prioritise risk.', 'Analysing risk now, and checking the new design later.', 'Edge damage in transit: S7 × O6 × D6 = 252.'],
+  ['Value-added and waste analysis', 'A', 'Lean', 'Classifies each step as value-added, necessary non-value-added, or waste.', 'Exposing delay, rework and hidden cost.', 'Re-inspection of reworked lots is waste.'],
+  ['Spaghetti diagram', 'A', 'Lean', 'Traces movement of people or material on a floor plan.', 'Finding excess motion and transport.', 'Operator walks 60 m between hone and gauge.'],
+  ['Fault tree analysis', 'A', 'Graphical', 'Top-down logic tree of how combinations of causes lead to a failure.', 'Safety-critical or multi-cause failures.', 'Edge fracture requires hone defect and impact.'],
+  ['Brainstorming and affinity diagram', 'DAI', 'Management', 'Generates many ideas, then groups them by theme.', 'Finding causes or solutions with a team.', 'Group 40 sticky notes into six cause themes.'],
+  ['Solution selection matrix', 'I', 'Management', 'Rates candidate solutions against weighted criteria.', 'Choosing among solutions.', 'Fixture, new brush, extra inspection: fixture wins.'],
+  ['Design of experiments (DOE)', 'I', 'Statistical', 'Plans runs that vary several factors together to learn effects and interactions efficiently.', 'Finding best settings; proving causation.', '2×2×2 factorial on hone time, pressure, media.'],
+  ['Pilot and PDCA', 'I', 'Management', 'Small-scale trial in a Plan–Do–Check–Act loop before full rollout.', 'Testing the solution at low risk.', 'One line runs the new process for two weeks.'],
+  ['Poka-yoke (mistake-proofing)', 'I', 'Lean', 'Designs a process so errors cannot happen or are caught at once.', 'Where human error causes defects.', 'Fixture holds inserts apart so they cannot touch.'],
+  ['5S', 'IC', 'Lean', 'Sort, Set in order, Shine, Standardize, Sustain.', 'Workplace organisation; reduces search and error.', 'Labelled brush bins at the honing station.'],
+  ['Kanban and pull system', 'I', 'Lean', 'Downstream consumption signals upstream replenishment.', 'Cutting WIP and overproduction.', 'Coating pulls from a small hone buffer.'],
+  ['SMED (quick changeover)', 'I', 'Lean', 'Moves setup work outside machine downtime to shorten changeover.', 'Long changeovers force big batches.', 'Prepare media and brushes while the last lot runs.'],
+  ['Kaizen event', 'I', 'Lean', 'A short, focused, cross-functional improvement effort, typically 3 to 5 days.', 'Fast improvement in a contained area.', 'Three-day event to redesign the hone cell layout.'],
+  ['Standard work', 'IC', 'Lean', 'Documents the best-known sequence, timing and method.', 'To lock in improvements and train.', 'Brush change procedure with photos.'],
+  ['Theory of constraints', 'AI', 'Lean', 'Finds the bottleneck and subordinates everything to it.', 'When throughput is limited by one step.', 'Coating furnace limits output; protect its uptime.'],
+  ['Cost-benefit analysis', 'I', 'Management', 'Compares costs with expected benefits and payback.', 'Justifying and prioritising solutions.', 'Fixture costs a few thousand to build; savings repay it in three months.'],
+  ['Change management plan', 'IC', 'Management', 'Plans communication, training and resistance handling.', 'Before and during rollout.', 'Train every shift on the new brush rule.'],
+  ['Control charts (SPC)', 'MC', 'Statistical', 'Plot a process in time with centre line and limits to separate common from special cause.', 'Monitoring a stable process.', 'I-MR chart on hone radius each shift.'],
+  ['Control plan', 'C', 'Management', 'Document listing what to monitor, how, how often, who and the reaction.', 'At handover, and when the process changes.', 'Hone radius measured 5 per shift, owner: cell lead.'],
+  ['Reaction plan', 'C', 'Management', 'Pre-agreed actions when a chart signals or a check fails.', 'Part of every control plan.', 'Stop, contain, check dressing tool, re-measure ten.'],
+  ['Total productive maintenance', 'C', 'Lean', 'Operators and maintenance together keep equipment reliable.', 'When equipment drift causes variation.', 'Operator checks brush wear daily.'],
+  ['Visual management', 'C', 'Lean', 'Shows status and standards where work happens.', 'Making abnormal conditions obvious.', 'Green, amber and red limits on the hone radius board.'],
+  ['Project closure and lessons learned', 'C', 'Management', 'Formal handover, benefit validation and documentation of what was learned.', 'End of the project.', 'Finance signs off the saving; owner accepts the charts.']
+];
+
+var FM_CATEGORIES = ['Management', 'Graphical', 'Statistical', 'Lean'];
+
+var ROLES = [
+  ['Champion', 'Senior leader who removes barriers, links projects to strategy and ensures resources.'],
+  ['Sponsor / process owner', 'Owns the process and the result; approves scope, tollgates and handover.'],
+  ['Master Black Belt', 'Full-time expert who coaches Black Belts, owns method and statistical depth.'],
+  ['Black Belt', 'Leads larger or cross-functional projects full-time; advanced statistics and change leadership.'],
+  ['Green Belt', 'Leads smaller projects or supports Black Belts part-time; applies DMAIC and core statistics.'],
+  ['Yellow Belt', 'Team member with working knowledge of the language and basic tools.'],
+  ['Team members and SMEs', 'Provide process knowledge, collect data and implement changes.']
+];
+
+var TEAM_STAGES = [
+  ['Forming', 'Polite, unsure of roles.', 'Clear charter, introductions, define roles.'],
+  ['Storming', 'Conflict over approach and power.', 'Facilitate, agree ground rules, keep focus on data.'],
+  ['Norming', 'Roles settle, trust grows.', 'Reinforce norms, share leadership.'],
+  ['Performing', 'Team works well and delivers.', 'Stay out of the way, remove barriers.'],
+  ['Adjourning', 'Project ends, team disperses.', 'Recognise, capture lessons learned.']
+];
+
+var COQ = [
+  ['Prevention', 'Training, planning, FMEA, mistake-proofing', 'Money spent to stop defects occurring.'],
+  ['Appraisal', 'Inspection, testing, calibration, audits', 'Money spent to find defects.'],
+  ['Internal failure', 'Scrap, rework, downtime, re-inspection', 'Defects found before the customer gets them.'],
+  ['External failure', 'Returns, warranty, complaints, lost sales', 'Defects found by the customer.']
+];
+
+var WASTES = [
+  ['Defects', 'Rework, scrap and correction.'],
+  ['Overproduction', 'Making more or sooner than the next step needs.'],
+  ['Waiting', 'Idle people or machines waiting for inputs.'],
+  ['Non-utilised talent', 'Skills and ideas of people not used.'],
+  ['Transportation', 'Moving material or information more than needed.'],
+  ['Inventory', 'Material and work in process beyond what is needed.'],
+  ['Motion', 'Unnecessary movement of people.'],
+  ['Extra processing', 'Doing more work than the customer values.']
+];
+
+var CHOOSER_TEST = {
+  title: 'Which hypothesis test?',
+  first: { label: 'What type of outcome (Y) do you have?', options: [['c', 'Continuous (a reading: length, time, hardness)'], ['d', 'Discrete (pass/fail, counts of defects)']] },
+  results: {
+    c: [
+      ['One sample against a target value', 'One-sample t-test', 'One-sample Wilcoxon signed-rank', 'Data roughly normal or n is large; independent observations.', 'Is mean hone radius equal to the 30 µm target?'],
+      ['Two independent groups', 'Two-sample t-test (use Welch unless variances are clearly equal)', 'Mann-Whitney test', 'Each group roughly normal; independent groups.', 'Station A against station B.'],
+      ['Same units before and after (paired)', 'Paired t-test', 'Wilcoxon signed-rank on the differences', 'Differences roughly normal; pairs are matched.', 'Same ten inserts measured before and after honing.'],
+      ['Three or more groups', 'One-way ANOVA (then a multiple-comparison test)', 'Kruskal-Wallis test', 'Residuals roughly normal; similar variances; independent groups.', 'Three honing stations compared at once.'],
+      ['Compare the variation (spread) of groups', 'F-test (2 groups) or Levene / Bartlett (2 or more)', 'Levene’s test is robust to non-normality', 'Bartlett and F need normality; Levene does not.', 'Is the new process less variable?'],
+      ['Relationship with another continuous variable', 'Correlation and simple regression', 'Spearman rank correlation', 'Linear pattern in the scatter plot; check residuals.', 'Tool life against cutting speed.']
+    ],
+    d: [
+      ['One proportion against a target', '1-proportion test', 'Exact binomial test', 'Independent items; enough events and non-events.', 'Is defective rate equal to 1.5%?'],
+      ['Two proportions', '2-proportion test', 'Fisher’s exact test (small counts)', 'Independent samples; expected counts of about 5 or more.', 'Defective rate before against after.'],
+      ['Counts in categories against categories', 'Chi-square test of independence', 'Fisher’s exact when expected counts are under 5', 'Expected count of about 5 or more in each cell.', 'Defect type by shift.'],
+      ['Defects per unit against a target', '1-sample Poisson rate test', 'Exact Poisson test', 'Defects occur independently at a constant rate.', 'Is defects per unit equal to 0.05?']
+    ]
+  }
+};
+
+var CHOOSER_CHART = {
+  title: 'Which control chart?',
+  first: { label: 'What type of data do you plot?', options: [['v', 'Variable (continuous readings)'], ['a', 'Attribute (counts or proportions)']] },
+  results: {
+    v: [
+      ['One measurement at a time (subgroup size 1)', 'Individuals and moving range (I-MR)', 'Use when data are slow, costly or one per batch.', 'Limits: mean ± 2.66 × MR-bar.'],
+      ['Small subgroups (2 to 9)', 'X-bar and R chart', 'Rational subgroups, for example five consecutive parts.', 'Limits use A2, D3, D4 from tables.'],
+      ['Large subgroups (10 or more)', 'X-bar and S chart', 'Standard deviation is a better spread estimate than range here.', 'Limits use A3, B3, B4.']
+    ],
+    a: [
+      ['Fraction defective, sample size varies', 'p chart', 'Items are pass/fail; sample size changes.', 'Limits: p-bar ± 3 √(p-bar (1 − p-bar) / n).'],
+      ['Number defective, sample size constant', 'np chart', 'Items are pass/fail; sample size fixed.', 'Limits: np-bar ± 3 √(n p-bar (1 − p-bar)).'],
+      ['Defects per unit, area of opportunity constant', 'c chart', 'Counting defects (a unit can have several).', 'Limits: c-bar ± 3 √c-bar.'],
+      ['Defects per unit, area of opportunity varies', 'u chart', 'Counting defects with varying unit size.', 'Limits: u-bar ± 3 √(u-bar / n).']
+    ]
+  }
+};
+
+/* [phase, question, options, correct index, explanation] */
+var QUIZ = [
+  ['O', 'Which statement best describes the Six Sigma philosophy?', ['Inspect more parts so fewer defects reach the customer', 'Use data to reduce process variation and defects so the process meets customer requirements', 'Reduce headcount in the quality department', 'Replace manual work with automation'], 1, 'Six Sigma attacks variation at the source, using data and a structured method, rather than relying on inspection.'],
+  ['O', 'In Y = f(X), what is the main aim of a Green Belt project?', ['Measure Y more often', 'Find and control the vital few X’s that drive Y', 'Increase the number of inputs', 'Replace Y with a cheaper metric'], 1, 'Control the inputs and you control the output. Analyze finds the vital few X’s; Improve and Control act on them.'],
+  ['O', 'Which of these is NOT one of the Lean wastes?', ['Waiting', 'Overproduction', 'Standardised work', 'Excess motion'], 2, 'Standard work is a Lean tool that reduces variation and waste. It is not itself a waste.'],
+  ['O', 'A process performs at 6σ using the conventional 1.5σ shift. How many defects per million opportunities does that equal?', ['3.4', '34', '233', '6,210'], 0, '6σ with the shift convention is 3.4 DPMO. 5σ is 233, 4σ is 6,210.'],
+  ['O', 'What is a Green Belt’s typical role?', ['Leads the company-wide deployment', 'Leads or supports improvement projects part-time while keeping a regular job', 'Approves project budgets', 'Coaches all Black Belts'], 1, 'Green Belts apply DMAIC and core statistics, often alongside their normal role, usually supported by a Black Belt.'],
+  ['O', 'Scrap and rework found before shipment is which kind of quality cost?', ['Prevention', 'Appraisal', 'Internal failure', 'External failure'], 2, 'Internal failure costs arise from defects found before the customer receives the product. External failure is warranty and returns.'],
+  ['O', 'A team keeps arguing about approach and who leads. Which stage of team development is this?', ['Forming', 'Storming', 'Norming', 'Performing'], 1, 'Storming is the conflict stage. The Belt facilitates, sets ground rules and keeps the team focused on data.'],
+
+  ['D', 'Which is the best Define-phase problem statement?', ['Install a new honing machine to stop chipping', 'Operators do not follow the procedure', 'Between January and June, 4.8% of Line 3 inserts failed final inspection for edge chipping against a 1.5% target', 'We need better quality'], 2, 'A good problem statement has a metric, a baseline, a gap, a time frame and a place, and contains no solution or blame.'],
+  ['D', 'In the Kano model, a feature customers did not ask for but are delighted by is called…', ['Must-be', 'Performance (one-dimensional)', 'Attractive (delighter)', 'Indifferent'], 2, 'Must-be features are expected and cause dissatisfaction if missing. Attractive features delight when present and are not missed when absent.'],
+  ['D', 'What is a SIPOC mainly used for?', ['Computing process capability', 'Setting scope and the high-level boundaries of a process', 'Testing hypotheses', 'Ranking root causes'], 1, 'SIPOC (Suppliers, Inputs, Process, Outputs, Customers) gives a one-page view of the process boundary before detailed mapping.'],
+  ['D', 'Why translate the voice of the customer into CTQs?', ['It makes slides shorter', 'It turns needs into measurable requirements', 'It reduces the number of customers', 'It replaces the charter'], 1, 'Vague needs such as “reliable” cannot be measured. A CTQ gives a metric and a limit that the project can improve against.'],
+  ['D', 'A stakeholder with high influence strongly opposes the project. What is the best response?', ['Ignore them until Improve', 'Engage them early and address their concerns in the plan', 'Remove them from the team', 'Inform them by newsletter only'], 1, 'High-influence opponents can stop a project. Early engagement and listening convert resistance into input.'],
+  ['D', 'Which item belongs in a project charter?', ['The root cause', 'Business case, scope, goal and timeline', 'Control chart limits', 'The final solution'], 1, 'The charter agrees the problem, goal, scope, team and business case. Root causes and solutions come later.'],
+  ['D', 'The project scope keeps growing without extra time or resources. This is called…', ['Scope creep', 'Tollgate drift', 'Sampling bias', 'Process drift'], 0, 'Scope creep makes projects unfinishable. A clear in/out scope in the charter and a change process prevent it.'],
+
+  ['M', 'A line makes 500 units. Each unit has 4 opportunities for a defect, and 12 defects are found. What is the DPMO?', ['600', '2,400', '6,000', '24,000'], 2, 'DPMO = defects ÷ (units × opportunities) × 1,000,000 = 12 ÷ 2,000 × 1,000,000 = 6,000.'],
+  ['M', 'A gage R&R study attributes 35% of total variation to the measurement system. What should the team conclude?', ['It is acceptable', 'It is unacceptable; improve the measurement system before relying on the data', 'Increase the sample size and continue', 'The process is capable'], 1, 'As a common guide, under 10% is good, 10% to 30% is conditional, over 30% is unacceptable. Fix the measurement first.'],
+  ['M', 'A process has Cp = 1.5 but Cpk = 0.8. What does this suggest?', ['The spread is too wide', 'The process has potential but is off-centre', 'The gauge is poor', 'The process is unstable'], 1, 'Cp ignores centring. Cpk much lower than Cp means the mean is close to one spec limit.'],
+  ['M', 'Specification 9.4 to 10.6, mean 10.1, standard deviation 0.1. What is Cpk?', ['0.83', '1.67', '2.00', '2.33'], 1, 'Cpk = min[(10.6 − 10.1) ÷ 0.3, (10.1 − 9.4) ÷ 0.3] = min[1.67, 2.33] = 1.67.'],
+  ['M', 'Repeatability is variation due to…', ['Different operators', 'The same operator measuring the same part with the same gauge', 'Gauge drift over months', 'Differences between parts'], 1, 'Repeatability is within-operator, within-gauge variation. Reproducibility is between operators.'],
+  ['M', 'Why check that a process is stable before computing capability?', ['Stability is required for control limits only', 'Capability predicts future performance only if the process is predictable', 'It is not necessary', 'Capability only works on unstable processes'], 1, 'If the mean or spread is drifting, today’s capability index says little about tomorrow.'],
+  ['M', 'Which graph best shows data in time order to reveal shifts and trends?', ['Histogram', 'Pareto chart', 'Run chart', 'Scatter plot'], 2, 'A run chart plots values in time order; the histogram hides time.'],
+  ['M', 'About what share of a normal distribution lies within ±3 standard deviations of the mean?', ['68.3%', '95.4%', '99.73%', '99.99966%'], 2, '68.3%, 95.4% and 99.73% for ±1, ±2 and ±3 standard deviations.'],
+  ['M', 'Inspectors judge inserts pass or fail. Which MSA fits?', ['Gage R&R (ANOVA)', 'Attribute agreement analysis', 'Linearity study', 'Stability study'], 1, 'For pass/fail or rated judgments, check agreement within and between appraisers and against a standard (kappa).'],
+
+  ['A', 'What is a Pareto chart used for?', ['Showing correlation between two variables', 'Ranking categories to find the vital few', 'Showing time trends', 'Showing process flow'], 1, 'A Pareto ranks categories by frequency or cost so the team focuses where most of the effect is.'],
+  ['A', 'A test gives p = 0.03 and α = 0.05. What is the conclusion?', ['Fail to reject H0', 'Reject H0: the data show a statistically significant difference', 'Accept H0 as proven', 'The effect is large'], 1, 'p below α leads to rejecting H0. It says the difference is unlikely to be chance, not that it is large.'],
+  ['A', 'Which error is a “false alarm”: concluding there is a difference when there is none?', ['Type I', 'Type II', 'Measurement error', 'Sampling error'], 0, 'Type I is rejecting a true null; its probability is α. Type II is missing a real effect.'],
+  ['A', 'You compare mean bore diameter across three machines. Which test fits?', ['Paired t-test', 'One-way ANOVA', 'Chi-square', 'Two-sample t-test'], 1, 'ANOVA compares three or more means. Several t-tests inflate the Type I error.'],
+  ['A', 'The correlation between coolant temperature and tool wear is r = 0.85. Which statement is justified?', ['Temperature causes wear', 'There is a strong positive linear association; causation needs further evidence', '85% of the wear is explained by temperature', 'There is no relationship'], 1, 'Correlation does not prove cause. R² = 0.72, so 72% of the variation is explained, not 85%.'],
+  ['A', 'An FMEA item has severity 8, occurrence 4 and detection 5. What is the RPN?', ['17', '40', '160', '320'], 2, 'RPN = S × O × D = 8 × 4 × 5 = 160.'],
+  ['A', 'When should a 5 Whys drill-down stop?', ['After exactly five questions', 'When you reach a cause that, if removed, prevents recurrence and can be verified with data', 'When someone is blamed', 'When the fishbone is full'], 1, 'Five is a rule of thumb. Stop at a verifiable root cause, then confirm it with data.'],
+  ['A', 'Which step is value-added?', ['Rework', 'Machining that changes the shape the customer pays for', 'Waiting for approval', 'Moving WIP to storage'], 1, 'Value-added steps change the product, are valued by the customer and are done right first time.'],
+
+  ['I', 'Why prefer a factorial DOE to changing one factor at a time?', ['It uses fewer factors', 'It estimates interactions and uses runs efficiently', 'It removes the need for a pilot', 'It guarantees causation without randomisation'], 1, 'Factorial designs vary factors together, so they reveal interactions and extract more information per run.'],
+  ['I', 'Poka-yoke is best described as…', ['Inspection after the process', 'A design or device that prevents errors or catches them immediately', 'A training programme', 'A kind of control chart'], 1, 'Mistake-proofing targets the cause, making the error impossible or instantly visible.'],
+  ['I', 'Available time is 450 minutes a day and demand is 90 units a day. What is the takt time?', ['0.2 minutes', '5 minutes', '40 minutes', '90 minutes'], 1, 'Takt time = available time ÷ demand = 450 ÷ 90 = 5 minutes per unit.'],
+  ['I', 'What is the sequence of 5S?', ['Sort, Set in order, Shine, Standardize, Sustain', 'Sort, Sustain, Shine, Standardize, Set', 'Standardize, Sort, Shine, Set, Sustain', 'Shine, Sort, Set, Sustain, Standardize'], 0, 'Sort, Set in order, Shine, Standardize, Sustain. Sustain is usually the hardest.'],
+  ['I', 'Why run a pilot before full rollout?', ['It is required by ASQ', 'It tests the effect and side effects at low risk and confirms improvement with data', 'It replaces the cost-benefit analysis', 'It removes the need for training'], 1, 'A pilot limits risk, reveals surprises and provides evidence for the business case.'],
+  ['I', 'In a pull system using kanban, work is produced when…', ['The schedule says so', 'A downstream step signals it has used material', 'Inventory is below the safety stock set by finance', 'The manager approves'], 1, 'Pull means downstream consumption triggers replenishment, which cuts overproduction and inventory.'],
+  ['I', 'Using Little’s law (WIP = throughput × lead time), what is the WIP when throughput is 20 units per hour and lead time is 3 hours?', ['6.7', '17', '23', '60'], 3, 'WIP = 20 × 3 = 60 units. To cut lead time at the same throughput, cut WIP.'],
+
+  ['C', 'Control limits are calculated from…', ['Customer specifications', 'Process data, typically the mean ± 3 standard deviations', 'Management targets', 'Benchmarks'], 1, 'Control limits are the voice of the process. Specification limits are the voice of the customer.'],
+  ['C', 'A single point beyond the upper control limit most likely indicates…', ['Common-cause variation', 'A special cause worth investigating', 'A calculation error', 'A capable process'], 1, 'A point beyond 3σ is rare under common cause alone, so look for an assignable event.'],
+  ['C', 'Subgroups of n = 5, grand mean 50, R-bar 4 and A2 = 0.577. What is the UCL of the X-bar chart?', ['47.69', '50.58', '52.31', '54.31'], 2, 'UCL = 50 + 0.577 × 4 = 52.31.'],
+  ['C', 'You count the number of defective items in samples of constant size 100. Which chart?', ['X-bar and R', 'np chart', 'c chart', 'I-MR'], 1, 'Defective items with constant sample size use an np chart. c and u charts count defects per unit.'],
+  ['C', 'Which element must a control plan always include?', ['The root cause analysis', 'A reaction plan for out-of-control signals', 'The project charter', 'A fishbone diagram'], 1, 'A chart without a reaction plan is decoration. The plan says who does what when a signal appears.'],
+  ['C', 'You get one measurement per shift. Which chart?', ['X-bar and R', 'X-bar and S', 'I-MR', 'p chart'], 2, 'One value at a time calls for an individuals and moving-range chart.'],
+  ['C', 'Which best marks the end of a Control phase?', ['The pilot finished', 'Control plan, training and capability check done, benefit validated, and the process handed to its owner', 'The team presented to the sponsor', 'The last data point was collected'], 1, 'Control ends with sustained evidence, documentation, validated savings and a named owner.']
+];
+
+/* [term, phase, definition] */
+var TERMS = [
+  ['Six Sigma', 'O', 'A data-driven approach to cut variation and defects so processes meet customer requirements; also a metric of 3.4 defects per million opportunities.'],
+  ['DMAIC', 'O', 'The improvement cycle for existing processes: Define, Measure, Analyze, Improve, Control.'],
+  ['DMADV', 'O', 'The design cycle for new processes or products: Define, Measure, Analyze, Design, Verify.'],
+  ['Y = f(X)', 'O', 'The output (Y) is a function of the inputs (X). Find and control the vital few X’s to control Y.'],
+  ['Cost of poor quality', 'O', 'Costs of failing to meet requirements: scrap, rework, warranty, returns and lost sales.'],
+  ['Muda', 'O', 'Japanese for waste. Lean names eight: defects, overproduction, waiting, non-utilised talent, transportation, inventory, motion, extra processing.'],
+  ['Common-cause variation', 'O', 'Natural variation built into the system; a stable process shows only this.'],
+  ['Special-cause variation', 'O', 'Variation from specific, assignable events; signalled by points or patterns outside the control-chart rules.'],
+  ['Voice of the customer', 'D', 'Customer needs, expectations and complaints, gathered by interviews, surveys and data.'],
+  ['CTQ', 'D', 'Critical to Quality: a measurable characteristic that matters to the customer.'],
+  ['Kano model', 'D', 'Classifies features as must-be, performance or attractive, showing their effect on satisfaction.'],
+  ['SIPOC', 'D', 'Suppliers, Inputs, Process, Outputs, Customers: a high-level map that sets scope.'],
+  ['Project charter', 'D', 'One-page agreement on problem, goal, scope, business case, team, timeline and sponsor.'],
+  ['Stakeholder analysis', 'D', 'Identifying who is affected or influential and planning how to engage them.'],
+  ['Tollgate review', 'D', 'A formal end-of-phase review where the sponsor decides whether the project moves on.'],
+  ['SMART goal', 'D', 'Specific, Measurable, Achievable, Relevant, Time-bound.'],
+  ['Operational definition', 'M', 'A precise description of what is measured and how, so everyone gets the same result.'],
+  ['Data collection plan', 'M', 'What to measure, where, when, by whom, how, and how many.'],
+  ['DPMO', 'M', 'Defects per million opportunities = defects ÷ (units × opportunities) × 1,000,000.'],
+  ['Sigma level', 'M', 'A way to express capability; conventionally includes a 1.5σ shift so 6σ equals 3.4 DPMO.'],
+  ['1.5σ shift', 'M', 'A convention that allows for long-term drift of the mean when converting DPMO to sigma level.'],
+  ['Rolled throughput yield', 'M', 'Product of the first-pass yields of every step: the chance a unit passes all steps defect-free.'],
+  ['Measurement system analysis', 'M', 'Assessing whether measurement is accurate and precise enough: bias, linearity, stability, repeatability, reproducibility.'],
+  ['Repeatability', 'M', 'Variation when one operator measures the same part repeatedly with the same gauge.'],
+  ['Reproducibility', 'M', 'Variation between operators measuring the same parts.'],
+  ['Gage R&R', 'M', 'Study of repeatability and reproducibility as a share of total variation; under 10% good, 10% to 30% conditional, over 30% unacceptable.'],
+  ['Bias', 'M', 'Difference between the average measurement and the reference value.'],
+  ['Attribute agreement analysis', 'M', 'MSA for pass/fail or rated judgments, using kappa to assess agreement.'],
+  ['Cp', 'M', 'Potential capability = (USL − LSL) ÷ 6σ; ignores centring.'],
+  ['Cpk', 'M', 'Actual capability = distance from the mean to the nearest limit ÷ 3σ.'],
+  ['Pp and Ppk', 'M', 'Like Cp and Cpk but using overall (long-term) standard deviation.'],
+  ['Normal distribution', 'M', 'Symmetric bell curve; about 68%, 95% and 99.7% of values fall within ±1, ±2 and ±3 standard deviations.'],
+  ['Central limit theorem', 'M', 'Averages of samples tend toward a normal distribution as sample size grows, whatever the source distribution.'],
+  ['Standard deviation', 'M', 'The typical distance of values from the mean.'],
+  ['Rational subgroup', 'M', 'A sample chosen so that variation within it is common cause only, making between-subgroup differences visible.'],
+  ['Run chart', 'M', 'Data plotted in time order to show trends, shifts and cycles.'],
+  ['Histogram', 'M', 'Bars showing the distribution of a continuous variable.'],
+  ['Pareto chart', 'A', 'Ranked bars with a cumulative line showing the vital few causes.'],
+  ['Cause-and-effect diagram', 'A', 'Fishbone: organises potential causes under categories such as Man, Machine, Method, Material, Measurement, Environment.'],
+  ['5 Whys', 'A', 'Repeated “why” questions to move from symptom to root cause.'],
+  ['Hypothesis test', 'A', 'Uses sample data to decide between the null (no effect) and the alternative.'],
+  ['Null hypothesis', 'A', 'The default claim of no difference or no effect, which the data must contradict.'],
+  ['p-value', 'A', 'Probability of results at least this extreme if the null were true; a small p (below α) leads to rejecting the null.'],
+  ['Alpha (α)', 'A', 'The accepted risk of a Type I error, commonly 0.05.'],
+  ['Type I error', 'A', 'Rejecting a true null: a false alarm (producer’s risk).'],
+  ['Type II error', 'A', 'Failing to reject a false null: a missed signal (consumer’s risk, β).'],
+  ['Power', 'A', 'Probability of detecting a real effect (1 − β); rises with sample size and effect size.'],
+  ['Confidence interval', 'A', 'A range likely to contain the true value of a parameter.'],
+  ['Correlation', 'A', 'Strength and direction of linear association (r from −1 to +1); it does not prove causation.'],
+  ['Regression', 'A', 'A model relating Y to one or more X’s; R² is the share of variation explained.'],
+  ['ANOVA', 'A', 'Tests whether three or more group means differ.'],
+  ['FMEA', 'A', 'Failure Mode and Effects Analysis: scores severity, occurrence and detection to prioritise risk.'],
+  ['RPN', 'A', 'Risk Priority Number = severity × occurrence × detection (1 to 1,000).'],
+  ['Multi-vari chart', 'A', 'Shows within-piece, piece-to-piece and time-to-time variation to locate the source.'],
+  ['Value-added activity', 'A', 'A step the customer would pay for, that changes the product, done right the first time.'],
+  ['Value stream map', 'A', 'Diagram of material and information flow with times, inventory and waits, used to expose delay.'],
+  ['Design of experiments', 'I', 'Planned variation of several factors together to learn effects and interactions efficiently.'],
+  ['Factorial design', 'I', 'A DOE running all combinations of factor levels.'],
+  ['Interaction', 'I', 'When the effect of one factor depends on the level of another.'],
+  ['Poka-yoke', 'I', 'Mistake-proofing so that errors cannot happen or are caught immediately.'],
+  ['5S', 'I', 'Sort, Set in order, Shine, Standardize, Sustain.'],
+  ['Kaizen', 'I', 'Continuous incremental improvement; a kaizen event is a short, focused team effort of about 3 to 5 days.'],
+  ['Kanban', 'I', 'A signal (card, bin or electronic) that triggers replenishment in a pull system.'],
+  ['SMED', 'I', 'Single-minute exchange of die: shortening changeovers by moving setup work outside machine downtime.'],
+  ['Takt time', 'I', 'Available time ÷ customer demand: the pace needed to meet demand.'],
+  ['Theory of constraints', 'I', 'Improve a system by finding and elevating its bottleneck.'],
+  ['PDCA', 'I', 'Plan–Do–Check–Act: an iterative test-and-learn cycle used for pilots.'],
+  ['Pilot', 'I', 'A small-scale trial of a solution before full rollout.'],
+  ['Little’s law', 'I', 'WIP = throughput × lead time.'],
+  ['Process cycle efficiency', 'I', 'Value-added time ÷ total lead time.'],
+  ['Control chart', 'C', 'Time-ordered chart with a centre line and control limits (mean ± 3σ) separating common from special cause.'],
+  ['Control limits and specification limits', 'C', 'Control limits come from process data (voice of the process); specification limits come from the customer (voice of the customer).'],
+  ['I-MR chart', 'C', 'Individuals and moving range chart for one measurement at a time.'],
+  ['X-bar and R chart', 'C', 'Control chart for subgroup means and ranges, for subgroups of 2 to 9.'],
+  ['p chart and np chart', 'C', 'Attribute charts for fraction defective (p) or number defective (np).'],
+  ['c chart and u chart', 'C', 'Attribute charts for defects per unit.'],
+  ['Control plan', 'C', 'Document listing what to monitor, how, how often, who, and the reaction.'],
+  ['Reaction plan', 'C', 'Pre-agreed actions when a chart signals or a check fails.'],
+  ['Standard work', 'C', 'The documented best-known method, sequence and timing that everyone follows.'],
+  ['Total productive maintenance', 'C', 'Operators and maintenance together keep equipment reliable.'],
+  ['Process owner', 'C', 'The person accountable for the process after the project closes.']
+];
+
+var PHASE_NAMES = { O: 'Foundations', D: 'Define', M: 'Measure', A: 'Analyze', I: 'Improve', C: 'Control' };
+
+/*MATH-START*/
+function erfcc(x) {
+  var z = Math.abs(x);
+  var t = 1 / (1 + 0.5 * z);
+  var r = t * Math.exp(-z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 +
+    t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
+  return x >= 0 ? r : 2 - r;
+}
+function normCdf(x) { return 0.5 * erfcc(-x / Math.SQRT2); }
+function normInv(p) {
+  if (p <= 0) return -Infinity;
+  if (p >= 1) return Infinity;
+  var a = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02, 1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00];
+  var b = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02, 6.680131188771972e+01, -1.328068155288572e+01];
+  var c = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00, -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00];
+  var d = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00, 3.754408661907416e+00];
+  var pl = 0.02425, q, r, x;
+  if (p < pl) {
+    q = Math.sqrt(-2 * Math.log(p));
+    x = (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+  } else if (p <= 1 - pl) {
+    q = p - 0.5; r = q * q;
+    x = (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+  } else {
+    q = Math.sqrt(-2 * Math.log(1 - p));
+    x = -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+  }
+  // one Halley refinement step
+  var e = normCdf(x) - p;
+  var u = e * Math.sqrt(2 * Math.PI) * Math.exp(x * x / 2);
+  return x - u / (1 + x * u / 2);
+}
+function gammaln(x) {
+  var cof = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+  var y = x, tmp = x + 5.5;
+  tmp -= (x + 0.5) * Math.log(tmp);
+  var ser = 1.000000000190015;
+  for (var j = 0; j < 6; j++) { y += 1; ser += cof[j] / y; }
+  return -tmp + Math.log(2.5066282746310005 * ser / x);
+}
+function betacf(a, b, x) {
+  var MAXIT = 300, EPS = 3e-12, FPMIN = 1e-300;
+  var qab = a + b, qap = a + 1, qam = a - 1, c = 1, d = 1 - qab * x / qap;
+  if (Math.abs(d) < FPMIN) d = FPMIN;
+  d = 1 / d;
+  var h = d;
+  for (var m = 1; m <= MAXIT; m++) {
+    var m2 = 2 * m;
+    var aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+    d = 1 + aa * d; if (Math.abs(d) < FPMIN) d = FPMIN;
+    c = 1 + aa / c; if (Math.abs(c) < FPMIN) c = FPMIN;
+    d = 1 / d; h *= d * c;
+    aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+    d = 1 + aa * d; if (Math.abs(d) < FPMIN) d = FPMIN;
+    c = 1 + aa / c; if (Math.abs(c) < FPMIN) c = FPMIN;
+    d = 1 / d;
+    var del = d * c; h *= del;
+    if (Math.abs(del - 1) < EPS) break;
+  }
+  return h;
+}
+function betai(a, b, x) {
+  if (x <= 0) return 0;
+  if (x >= 1) return 1;
+  var bt = Math.exp(gammaln(a + b) - gammaln(a) - gammaln(b) + a * Math.log(x) + b * Math.log(1 - x));
+  if (x < (a + 1) / (a + b + 2)) return bt * betacf(a, b, x) / a;
+  return 1 - bt * betacf(b, a, 1 - x) / b;
+}
+function tTwoSidedP(t, df) { return betai(df / 2, 0.5, df / (df + t * t)); }
+function tCdf(t, df) {
+  var p2 = tTwoSidedP(t, df);
+  return t >= 0 ? 1 - p2 / 2 : p2 / 2;
+}
+function tInv(p, df) {
+  var lo = -200, hi = 200;
+  for (var i = 0; i < 200; i++) {
+    var mid = (lo + hi) / 2;
+    if (tCdf(mid, df) < p) lo = mid; else hi = mid;
+  }
+  return (lo + hi) / 2;
+}
+
+function sigmaLevel(defects, units, opps, shift) {
+  var dpu = defects / units;
+  var dpmo = defects / (units * opps) * 1e6;
+  var yld = 1 - defects / (units * opps);
+  var z;
+  if (dpmo <= 0) z = Infinity;
+  else if (dpmo >= 1e6) z = -Infinity;
+  else z = normInv(1 - dpmo / 1e6);
+  return { dpu: dpu, dpmo: dpmo, yield: yld, sigma: z + (shift ? 1.5 : 0), z: z };
+}
+function capability(usl, lsl, mean, sd) {
+  var cp = (usl - lsl) / (6 * sd);
+  var cpu = (usl - mean) / (3 * sd);
+  var cpl = (mean - lsl) / (3 * sd);
+  var cpk = Math.min(cpu, cpl);
+  var ppmLow = normCdf((lsl - mean) / sd) * 1e6;
+  var ppmHigh = normCdf(-(usl - mean) / sd) * 1e6;
+  return { cp: cp, cpu: cpu, cpl: cpl, cpk: cpk, ppmLow: ppmLow, ppmHigh: ppmHigh, ppm: ppmLow + ppmHigh };
+}
+var CC = { 2: [1.880, 0, 3.267, 1.128], 3: [1.023, 0, 2.574, 1.693], 4: [0.729, 0, 2.282, 2.059], 5: [0.577, 0, 2.114, 2.326],
+  6: [0.483, 0, 2.004, 2.534], 7: [0.419, 0.076, 1.924, 2.704], 8: [0.373, 0.136, 1.864, 2.847], 9: [0.337, 0.184, 1.816, 2.970], 10: [0.308, 0.223, 1.777, 3.078] };
+function xbarR(n, grand, rbar) {
+  var k = CC[n];
+  return { xUcl: grand + k[0] * rbar, xCl: grand, xLcl: grand - k[0] * rbar, rUcl: k[2] * rbar, rCl: rbar, rLcl: k[1] * rbar, sigma: rbar / k[3] };
+}
+function imr(mean, mrbar) {
+  return { xUcl: mean + 2.66 * mrbar, xCl: mean, xLcl: mean - 2.66 * mrbar, rUcl: 3.267 * mrbar, rCl: mrbar, rLcl: 0, sigma: mrbar / 1.128 };
+}
+function pChart(pbar, n) {
+  var s = Math.sqrt(pbar * (1 - pbar) / n);
+  return { ucl: pbar + 3 * s, cl: pbar, lcl: Math.max(0, pbar - 3 * s) };
+}
+function npChart(pbar, n) {
+  var s = Math.sqrt(n * pbar * (1 - pbar));
+  return { ucl: n * pbar + 3 * s, cl: n * pbar, lcl: Math.max(0, n * pbar - 3 * s) };
+}
+function cChart(cbar) {
+  var s = Math.sqrt(cbar);
+  return { ucl: cbar + 3 * s, cl: cbar, lcl: Math.max(0, cbar - 3 * s) };
+}
+function welch(m1, s1, n1, m2, s2, n2) {
+  var a = s1 * s1 / n1, b = s2 * s2 / n2;
+  var se = Math.sqrt(a + b);
+  var t = (m1 - m2) / se;
+  var df = (a + b) * (a + b) / (a * a / (n1 - 1) + b * b / (n2 - 1));
+  var p = tTwoSidedP(t, df);
+  var tc = tInv(0.975, df);
+  var diff = m1 - m2;
+  return { t: t, df: df, p: p, diff: diff, se: se, lo: diff - tc * se, hi: diff + tc * se };
+}
+function grr(ev, av, pv) {
+  var g = Math.sqrt(ev * ev + av * av);
+  var tv = Math.sqrt(g * g + pv * pv);
+  return { grr: g, tv: tv, pctGrr: g / tv * 100, pctEv: ev / tv * 100, pctAv: av / tv * 100, pctPv: pv / tv * 100, ndc: Math.floor(1.41 * pv / g) };
+}
+function planSchedule(weeks, hoursPerWeek) {
+  var weights = [['Foundations', 15], ['Define', 10], ['Measure', 20], ['Analyze', 25], ['Improve', 15], ['Control', 15]];
+  var reviewWeeks = weeks >= 8 ? 2 : 1;
+  var learnWeeks = weeks - reviewWeeks;
+  var pool = learnWeeks * hoursPerWeek;
+  var queue = weights.map(function (w) { return { name: w[0], left: pool * w[1] / 100 }; });
+  var out = [], qi = 0;
+  for (var w = 1; w <= learnWeeks; w++) {
+    var cap = hoursPerWeek, items = [];
+    while (cap > 1e-9 && qi < queue.length) {
+      var take = Math.min(cap, queue[qi].left);
+      if (take > 1e-9) items.push({ name: queue[qi].name, h: take });
+      queue[qi].left -= take; cap -= take;
+      if (queue[qi].left <= 1e-9) qi++;
+    }
+    out.push({ week: w, items: items, kind: 'learn' });
+  }
+  for (var r = 0; r < reviewWeeks; r++) {
+    out.push({ week: learnWeeks + r + 1, items: [{ name: r === reviewWeeks - 1 ? 'Full mock exam and weak-area review' : 'Mixed practice by phase and calculation drills', h: hoursPerWeek }], kind: 'review' });
+  }
+  return out;
+}
+/*MATH-END*/
+
+/* ---------- APP ---------- */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function fmt(x, d) { if (x === Infinity || x === -Infinity || x !== x) return '—'; return Number(x).toFixed(d === undefined ? 2 : d); }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function val(id) { var e = document.getElementById(id); return e ? parseFloat(e.value) : NaN; }
+
+  /* ----- state ----- */
+  var KEY = 'gb-framework-v1';
+  var S = { checks: {}, quiz: {}, cards: {} };
+  try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); S.checks = o.checks || {}; S.quiz = o.quiz || {}; S.cards = o.cards || {}; } } catch (e) { }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+
+  /* ----- theme ----- */
+  try { var th = localStorage.getItem('gb-theme'); if (th) document.documentElement.setAttribute('data-theme', th); } catch (e) { }
+  function curTheme() { var t = document.documentElement.getAttribute('data-theme'); if (t) return t; return (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; }
+  $('#themeBtn').addEventListener('click', function () {
+    var n = curTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', n);
+    try { localStorage.setItem('gb-theme', n); } catch (e) { }
+  });
+
+  /* ----- stats ----- */
+  function renderStats() {
+    var items = [[5, 'DMAIC phases'], [TOOLS.length, 'tools with examples'], [KIT.filter(function (k) { return k[5] === 'tools'; }).length, 'interactive tools'], [QUIZ.length, 'practice questions'], [TERMS.length, 'flashcards']];
+    $('#stats').innerHTML = items.map(function (s) { return '<div class="stat"><b>' + s[0] + '</b><span>' + s[1] + '</span></div>'; }).join('');
+  }
+
+  /* ----- hero control chart ----- */
+  function rng(seed) { var s = seed >>> 0; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+  function gauss(r) { var u = 0; while (u === 0) u = r(); var v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  function meanSd(a) { var m = a.reduce(function (x, y) { return x + y; }, 0) / a.length; var v = a.reduce(function (x, y) { return x + (y - m) * (y - m); }, 0) / (a.length - 1); return [m, Math.sqrt(v)]; }
+  function heroChart() {
+    var r = rng(11), N = 44, K = 26, d = [], i;
+    for (i = 0; i < N; i++) { var m = i < K ? 4.8 : 1.3, sd = i < K ? 0.85 : 0.28; d.push(Math.max(0.2, m + sd * gauss(r))); }
+    var b = meanSd(d.slice(0, K)), p = meanSd(d.slice(K));
+    var bU = b[0] + 3 * b[1], bL = Math.max(0, b[0] - 3 * b[1]), pU = p[0] + 3 * p[1], pL = Math.max(0, p[0] - 3 * p[1]);
+    var W = 640, H = 300, ml = 48, mr = 14, mt = 16, mb = 44;
+    var ymax = Math.ceil(Math.max(Math.max.apply(null, d), bU) + 0.3);
+    if (ymax % 2) ymax += 1;
+    function xs(k) { return ml + k / (N - 1) * (W - ml - mr); }
+    function ys(v) { return mt + (1 - v / ymax) * (H - mt - mb); }
+    var t = 'style="font:11px var(--font-mono);fill:var(--ink-2)"';
+    var s = '';
+    for (var y = 0; y <= ymax; y += 2) { s += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + ys(y) + '" y2="' + ys(y) + '" style="stroke:var(--line)" stroke-width="1"/><text x="' + (ml - 8) + '" y="' + (ys(y) + 4) + '" text-anchor="end" ' + t + '>' + y + '</text>'; }
+    for (i = 0; i < N; i += 10) { s += '<text x="' + xs(i) + '" y="' + (H - mb + 18) + '" text-anchor="middle" ' + t + '>' + (i + 1) + '</text>'; }
+    s += '<text x="' + ((ml + W - mr) / 2) + '" y="' + (H - 6) + '" text-anchor="middle" ' + t + '>week</text>';
+    s += '<text transform="translate(12 ' + ((mt + H - mb) / 2) + ') rotate(-90)" text-anchor="middle" ' + t + '>chipped inserts, % of lot</text>';
+    var xc = (xs(K - 1) + xs(K)) / 2;
+    s += '<line x1="' + xc + '" x2="' + xc + '" y1="' + mt + '" y2="' + (H - mb) + '" stroke-dasharray="2 4" style="stroke:var(--ink-2)"/>';
+    s += '<text x="' + (xc + 6) + '" y="' + (mt + 10) + '" ' + t + '>improvement live</text>';
+    function seg(from, to, mean, u, l, col) {
+      var o = '<line x1="' + xs(from) + '" x2="' + xs(to) + '" y1="' + ys(u) + '" y2="' + ys(u) + '" stroke-dasharray="5 4" stroke-width="1.5" style="stroke:' + col + '"/>';
+      o += '<line x1="' + xs(from) + '" x2="' + xs(to) + '" y1="' + ys(l) + '" y2="' + ys(l) + '" stroke-dasharray="5 4" stroke-width="1.5" style="stroke:' + col + '"/>';
+      o += '<line x1="' + xs(from) + '" x2="' + xs(to) + '" y1="' + ys(mean) + '" y2="' + ys(mean) + '" stroke-width="1.5" style="stroke:' + col + '"/>';
+      return o;
+    }
+    s += seg(0, K - 1, b[0], bU, bL, 'var(--ink-2)') + seg(K, N - 1, p[0], pU, pL, 'var(--accent)');
+    s += '<text x="' + (xs(0) + 4) + '" y="' + (ys(bU) - 5) + '" ' + t + '>UCL ' + fmt(bU, 1) + '</text>';
+    s += '<text x="' + (xs(N - 1)) + '" y="' + (ys(pU) - 6) + '" text-anchor="end" ' + t + '>UCL ' + fmt(pU, 1) + '</text>';
+    s += '<text x="' + (xs(N - 1)) + '" y="' + (ys(pL) + 14) + '" text-anchor="end" ' + t + '>LCL ' + fmt(pL, 1) + '</text>';
+    var pts = d.map(function (v, k) { return xs(k).toFixed(1) + ',' + ys(v).toFixed(1); }).join(' ');
+    s += '<polyline points="' + pts + '" fill="none" stroke-width="1.5" style="stroke:var(--ink)" opacity="0.55"/>';
+    d.forEach(function (v, k) {
+      var out = k < K ? v > bU || v < bL : v > pU || v < pL;
+      s += '<circle cx="' + xs(k).toFixed(1) + '" cy="' + ys(v).toFixed(1) + '" r="3.2" style="fill:' + (out ? 'var(--bad)' : (k < K ? 'var(--ink)' : 'var(--accent)')) + '"/>';
+    });
+    $('#heroChart').innerHTML = s;
+    $('#heroCap').textContent = 'Illustrative data. Weeks 1 to ' + K + ': mean ' + fmt(b[0], 1) + '% with wide 3σ limits. After the fix the mean falls to ' + fmt(p[0], 1) + '% and the limits tighten.';
+  }
+
+  /* ----- framework flow ----- */
+  var FLOW_OUT = { D: 'Charter, CTQ, SIPOC', M: 'Trusted baseline', A: 'Validated root causes', I: 'Piloted solution', C: 'Control plan, handover' };
+  function renderFlow() {
+    $('#flow').innerHTML = PHASES.slice(1).map(function (p) {
+      return '<button class="node" type="button" data-code="' + p.code + '"><span class="ltr">' + p.code + '</span><span><span class="nm">' + esc(p.name) + '</span><br><span class="ds">' + esc(p.tag) + '</span></span><span class="out">' + esc(FLOW_OUT[p.code]) + '</span></button>';
+    }).join('');
+    $('#flow').addEventListener('click', function (e) {
+      var b = e.target.closest('.node'); if (!b) return;
+      selectPhase(b.getAttribute('data-code'));
+      $('#phases').scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+
+  /* ----- phases ----- */
+  var curPhase = 'D';
+  var selTool = {};
+  function toolsFor(code) { return TOOLS.map(function (t, i) { return { i: i, t: t }; }).filter(function (x) { return x.t[1].indexOf(code) >= 0; }); }
+  function table(head, rows) {
+    return '<div class="tbl-wrap"><table><thead><tr>' + head.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      rows.map(function (r) { return '<tr>' + r.map(function (c, k) { return k === 0 ? '<td><b>' + esc(c) + '</b></td>' : '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+  }
+  function toolDetail(i) {
+    var t = TOOLS[i];
+    return '<b>' + esc(t[0]) + '</b> <span class="tag k">' + esc(t[2]) + '</span><dl><dt>What</dt><dd>' + esc(t[3]) + '</dd><dt>When</dt><dd>' + esc(t[4]) + '</dd><dt>Example</dt><dd>' + esc(t[5]) + '</dd></dl>' + kitLinks(i);
+  }
+  function renderTabs() {
+    $('#phaseTabs').innerHTML = PHASES.map(function (p) {
+      return '<button class="tab" role="tab" type="button" data-code="' + p.code + '" aria-selected="' + (p.code === curPhase) + '"><b>' + (p.code === 'O' ? 'F' : p.code) + '</b>' + esc(p.name) + '</button>';
+    }).join('');
+  }
+  function renderPhase() {
+    var P = PHASES.filter(function (p) { return p.code === curPhase; })[0], code = P.code;
+    var done = P.deliverables.filter(function (d, i) { return S.checks[code + i]; }).length;
+    var h = '<div class="panel-head"><span class="big">' + (code === 'O' ? 'F' : code) + '</span><div><h3>' + esc(P.name) + '</h3><p class="muted">' + esc(P.tag) + '</p></div></div>';
+    h += '<div class="bar" aria-hidden="true"><i id="phBar" style="width:' + (done / P.deliverables.length * 100) + '%"></i></div><p class="note" id="phNote" style="margin-top:6px">' + done + ' of ' + P.deliverables.length + ' deliverables ticked</p>';
+    h += '<div class="panel-cols"><div class="stack">';
+    h += '<div><h4>Purpose</h4><p>' + esc(P.purpose) + '</p></div>';
+    h += '<div><h4>Questions this phase answers</h4><ul class="plain">' + P.questions.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul></div>';
+    h += '<div><h4>Tollgate deliverables</h4><ul class="checks">' + P.deliverables.map(function (d, i) {
+      return '<li><label><input type="checkbox" data-id="' + code + i + '"' + (S.checks[code + i] ? ' checked' : '') + '><span>' + esc(d) + '</span></label></li>';
+    }).join('') + '</ul></div></div>';
+    h += '<div class="stack"><div class="case"><h4>Running case: chipped inserts</h4><p>' + esc(P.kase) + '</p></div>';
+    h += '<div><h4>Common pitfalls</h4><ul class="plain">' + P.pitfalls.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul></div>';
+    var tl = toolsFor(code);
+    if (tl.length) {
+      var sel = selTool[code] !== undefined ? selTool[code] : tl[0].i;
+      h += '<div><h4>Tools for this phase</h4><div class="chips">' + tl.map(function (x) {
+        return '<button class="chip" type="button" data-tool="' + x.i + '" aria-pressed="' + (x.i === sel) + '">' + esc(x.t[0]) + '</button>';
+      }).join('') + '</div><div class="tool-detail" id="toolDetail">' + toolDetail(sel) + '</div></div>';
+    }
+    h += '</div></div>';
+    if (code === 'O') {
+      h += '<div class="grid g2" style="margin-top:28px">';
+      h += '<div><h4>Roles</h4>' + table(['Role', 'What they do'], ROLES) + '</div>';
+      h += '<div><h4>Team development</h4>' + table(['Stage', 'Looks like', 'Belt’s move'], TEAM_STAGES) + '</div>';
+      h += '<div><h4>Cost of quality</h4>' + table(['Category', 'Examples', 'Meaning'], COQ) + '</div>';
+      h += '<div><h4>The eight Lean wastes</h4>' + table(['Waste', 'Meaning'], WASTES) + '</div></div>';
+    }
+    $('#phasePanel').innerHTML = h;
+  }
+  function selectPhase(code) { curPhase = code; renderTabs(); renderPhase(); }
+  function wirePhases() {
+    $('#phaseTabs').addEventListener('click', function (e) { var b = e.target.closest('.tab'); if (b) selectPhase(b.getAttribute('data-code')); });
+    $('#phasePanel').addEventListener('click', function (e) {
+      var c = e.target.closest('.chip[data-tool]'); if (!c) return;
+      selTool[curPhase] = parseInt(c.getAttribute('data-tool'), 10);
+      $$('.chip[data-tool]', $('#phasePanel')).forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+      $('#toolDetail').innerHTML = toolDetail(selTool[curPhase]);
+    });
+    $('#phasePanel').addEventListener('change', function (e) {
+      var cb = e.target.closest('input[type=checkbox][data-id]'); if (!cb) return;
+      var id = cb.getAttribute('data-id');
+      if (cb.checked) S.checks[id] = true; else delete S.checks[id];
+      save();
+      var P = PHASES.filter(function (p) { return p.code === curPhase; })[0];
+      var done = P.deliverables.filter(function (d, i) { return S.checks[curPhase + i]; }).length;
+      $('#phBar').style.width = (done / P.deliverables.length * 100) + '%';
+      $('#phNote').textContent = done + ' of ' + P.deliverables.length + ' deliverables ticked';
+      renderProgress();
+    });
+  }
+
+  /* ----- tool finder ----- */
+  var F = { phase: 'ALL', kind: 'ALL', q: '' };
+  function chipRow(el, items, key) {
+    el.innerHTML = items.map(function (it) { return '<button class="chip" type="button" data-v="' + it[0] + '" aria-pressed="' + (F[key] === it[0]) + '">' + esc(it[1]) + '</button>'; }).join('');
+  }
+  function renderFinder() {
+    chipRow($('#fPhase'), [['ALL', 'All phases'], ['D', 'Define'], ['M', 'Measure'], ['A', 'Analyze'], ['I', 'Improve'], ['C', 'Control']], 'phase');
+    chipRow($('#fKind'), [['ALL', 'All types']].concat(FM_CATEGORIES.map(function (k) { return [k, k]; })), 'kind');
+    var list = TOOLS.filter(function (t) {
+      if (F.phase !== 'ALL' && t[1].indexOf(F.phase) < 0) return false;
+      if (F.kind !== 'ALL' && t[2] !== F.kind) return false;
+      if (F.q) { var hay = (t[0] + ' ' + t[3] + ' ' + t[4] + ' ' + t[5]).toLowerCase(); if (hay.indexOf(F.q) < 0) return false; }
+      return true;
+    });
+    $('#toolCount').textContent = list.length + ' of ' + TOOLS.length + ' tools';
+    $('#toolGrid').innerHTML = list.map(function (t) {
+      return '<article class="tool-card"><h3>' + esc(t[0]) + '</h3><div>' + t[1].split('').map(function (c) { return '<span class="tag">' + PHASE_NAMES[c] + '</span>'; }).join('') + '<span class="tag k">' + esc(t[2]) + '</span></div><p>' + esc(t[3]) + '</p><p><b>Use when:</b> ' + esc(t[4]) + '</p><div class="ex"><span class="muted">Example:</span> ' + esc(t[5]) + '</div>' + kitLinks(TOOLS.indexOf(t)) + '</article>';
+    }).join('') || '<p class="muted">No tools match. Clear a filter or the search.</p>';
+  }
+  function wireFinder() {
+    $('#fPhase').addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (!b) return; F.phase = b.getAttribute('data-v'); renderFinder(); });
+    $('#fKind').addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (!b) return; F.kind = b.getAttribute('data-v'); renderFinder(); });
+    $('#fSearch').addEventListener('input', function (e) { F.q = e.target.value.trim().toLowerCase(); renderFinder(); });
+  }
+
+  /* ----- choosers ----- */
+  function makeChooser(cfg, kind) {
+    var st = { a: cfg.first.options[0][0], b: 0 };
+    var el = document.createElement('div'); el.className = 'chooser';
+    function draw() {
+      var h = '<h3>' + esc(cfg.title) + '</h3><div><div class="q-label">' + esc(cfg.first.label) + '</div><div class="opts">';
+      cfg.first.options.forEach(function (o) { h += '<button class="opt" type="button" data-l="a" data-v="' + o[0] + '" aria-pressed="' + (st.a === o[0]) + '">' + esc(o[1]) + '</button>'; });
+      h += '</div></div><div><div class="q-label">What are you trying to do?</div><div class="opts">';
+      cfg.results[st.a].forEach(function (r, i) { h += '<button class="opt" type="button" data-l="b" data-v="' + i + '" aria-pressed="' + (st.b === i) + '">' + esc(r[0]) + '</button>'; });
+      h += '</div></div>';
+      var r = cfg.results[st.a][st.b];
+      if (kind === 'test') {
+        h += '<div class="result"><b class="t">' + esc(r[1]) + '</b><dl><dt>If not normal</dt><dd>' + esc(r[2]) + '</dd><dt>Check</dt><dd>' + esc(r[3]) + '</dd><dt>Example</dt><dd>' + esc(r[4]) + '</dd></dl></div>';
+      } else {
+        h += '<div class="result"><b class="t">' + esc(r[1]) + '</b><dl><dt>Use when</dt><dd>' + esc(r[2]) + '</dd><dt>Limits</dt><dd>' + esc(r[3]) + '</dd></dl></div>';
+      }
+      el.innerHTML = h;
+    }
+    el.addEventListener('click', function (e) {
+      var b = e.target.closest('.opt'); if (!b) return;
+      if (b.getAttribute('data-l') === 'a') { st.a = b.getAttribute('data-v'); st.b = 0; } else { st.b = parseInt(b.getAttribute('data-v'), 10); }
+      draw();
+    });
+    draw();
+    return el;
+  }
+  function renderChoosers() {
+    var m = $('#choosers'); m.innerHTML = '';
+    m.appendChild(makeChooser(CHOOSER_TEST, 'test'));
+    m.appendChild(makeChooser(CHOOSER_CHART, 'chart'));
+  }
+
+  /* ----- interactive tools on GitHub ----- */
+  var TOOLS_BASE = 'https://nayak-pratap.github.io/Six_Sigma_Green_Belt_Tools/';
+  var KIT = [["project-charter", "Project Charter Builder", [0, 7], "Define", "Fill in the key fields of a Green Belt charter, check the problem and goal statements, and copy a clean one-page charter.", "tools"], ["sipoc-builder", "SIPOC Builder", [1, 10], "Define", "List suppliers, inputs, process steps, outputs and customers, one per line, and get a clean SIPOC table with sense checks.", "tools"], ["voc-ctq-tree", "Voice of the Customer to CTQ", [2, 3], "Define", "Turn what customers say into needs and then into measurable critical-to-quality requirements, and flag any that are still vague.", "tools"], ["kano-classifier", "Kano Model Classifier", [4], "Define", "Classify features as must-be, performance, attractive or indifferent from the answers to a functional and a dysfunctional question.", "tools"], ["stakeholder-analysis", "Stakeholder Analysis Grid", [5], "Define", "Rate influence, interest and support for each stakeholder, see them on a power-interest grid and find the biggest support gaps.", "tools"], ["gantt-critical-path", "Gantt Chart and Critical Path", [9], "Define", "List activities with durations and predecessors, and get the schedule, the float of each task, the critical path and a Gantt chart.", "tools"], ["pareto-chart", "Pareto Chart Builder", [24], "Measure", "Paste categories and counts, get a sorted Pareto chart with the cumulative line and the vital few.", "tools"], ["descriptive-statistics", "Descriptive Statistics and Histogram", [18, 20, 21], "Measure", "Paste measurements and get the summary statistics, a histogram with a normal curve, a normality hint and optional spec-limit performance.", "tools"], ["value-stream-map", "Value Stream Map Calculator", [11], "Measure", "Enter the steps of a flow with cycle times and waiting stock, and get lead time, value-added ratio, takt comparison and the bottleneck.", "tools"], ["data-collection-plan", "Data Collection Plan and Operational Definitions", [12, 13], "Measure", "Write a data collection plan where every measure has an operational definition, a method, a sample plan and an owner, and see what is missing.", "tools"], ["sample-size-calculator", "Sample Size Calculator", [14], "Measure", "How many to measure: estimating a mean, estimating a proportion, or comparing two means, with finite-population correction.", "tools"], ["attribute-agreement", "Attribute Agreement Analysis", [16], "Measure", "Check pass/fail inspection: agreement within each appraiser, with the known standard, and Cohen’s kappa.", "tools"], ["check-sheet", "Defect Check Sheet", [17], "Measure", "A tally sheet by defect type and day, with totals, shares and the day and defect that stand out.", "tools"], ["run-chart", "Run Chart with Runs Test", [19], "Measure", "Plot data in time order against its median and test for clustering, mixtures, shifts and trends.", "tools"], ["hypothesis-test-chooser", "Hypothesis Test Chooser", [29, 30], "Analyze", "Answer two questions about your data and get the right test, its non-parametric fallback, what to check first, and a worked example.", "tools"], ["correlation-regression", "Scatter, Correlation and Regression", [27, 28], "Analyze", "Paste pairs of x and y values, see the scatter plot with a fitted line, r, R², slope, p-value and a prediction.", "tools"], ["five-whys", "5 Whys Root Cause Worksheet", [26, 25], "Analyze", "Walk from a problem to a verified root cause, test the chain in reverse and write a countermeasure you can copy into a report.", "tools"], ["box-plot-anova", "Box Plot and One-Way ANOVA", [31], "Analyze", "Compare groups side by side with box plots and individual points, and test whether the group means differ.", "tools"], ["waste-analysis", "Value-Added and Waste Analysis", [33], "Analyze", "Classify each step’s time as value-added, necessary non-value-added or one of the wastes, and see where the time goes.", "tools"], ["spaghetti-diagram", "Spaghetti Diagram and Travel Distance", [34], "Analyze", "Enter the route of a person or part on the floor plan, compare a current and a proposed layout, and see the distance and time saved.", "tools"], ["fault-tree-analysis", "Fault Tree Analysis", [35], "Analyze", "Build a fault tree from basic events and AND/OR gates, compute the probability of the top event and see which fix reduces it most.", "tools"], ["affinity-multivoting", "Brainstorming, Affinity Grouping and Multivoting", [36], "Analyze", "Capture ideas, group them under themes, record votes and see which themes the team rates highest.", "tools"], ["prioritisation-matrix", "Weighted Prioritisation Matrix", [6, 37], "Improve", "Weight your criteria, score each option from 1 to 5, and rank the options by weighted score.", "tools"], ["cost-benefit-analysis", "Cost-Benefit and Payback Calculator", [47, 8], "Improve", "Test whether an improvement pays back: payback period, NPV, IRR, ROI and benefit-cost ratio with a year-by-year view.", "tools"], ["doe-2x2-factorial", "2×2 Factorial Experiment Analyzer", [38], "Improve", "Enter the results of a two-factor, two-level experiment and get main effects, the interaction, significance and an interaction plot.", "tools"], ["pilot-pdca", "Pilot and PDCA Decision Tool", [39], "Improve", "Compare pilot results with the baseline, check them against the success criterion and get an adopt, adapt or abandon recommendation.", "tools"], ["poka-yoke-planner", "Poka-Yoke (Mistake-Proofing) Planner", [40], "Improve", "List error-prone steps, rate the risk and the type of control, and see where to add prevention instead of relying on inspection.", "tools"], ["5s-audit", "5S Workplace Audit", [41], "Improve", "Score a work area on sort, set in order, shine, standardise and sustain, and see which S is weakest.", "tools"], ["kanban-sizing", "Kanban Card Sizing Calculator", [42], "Improve", "Work out how many kanban cards a loop needs from demand, replenishment time, safety stock and container size.", "tools"], ["smed-changeover", "SMED Changeover Analyzer", [43], "Improve", "List the elements of a changeover, decide which can be made external, streamlined or removed, and see the new machine-stopped time.", "tools"], ["kaizen-event-planner", "Kaizen Event Planner", [44], "Improve", "Define scope, target and team for a five-day kaizen event, check readiness and copy a one-page plan.", "tools"], ["standard-work-sheet", "Standard Work Combination Sheet", [45], "Improve", "Time each element of an operator’s work, compare the total with takt time and see how much of the cycle is working, walking and waiting on the machine.", "tools"], ["theory-of-constraints", "Theory of Constraints: Bottleneck Finder", [46], "Improve", "Find the constraint in a line from step capacities, see the throughput it allows, and test what happens when you improve it.", "tools"], ["change-management-adkar", "Change Management Plan (ADKAR)", [48], "Improve", "Score each affected group on awareness, desire, knowledge, ability and reinforcement, find their first barrier and plan the action.", "tools"], ["control-chart-chooser", "Control Chart Chooser", [49], "Control", "Pick the right control chart from the type of data and subgroup, with when to use it and how its limits are built.", "tools"], ["spc-individuals-chart", "Individuals and Moving Range Chart", [49], "Control", "Paste a series of readings, plot an I-MR control chart and see which points break the limits or form a run.", "tools"], ["visual-management-audit", "Visual Management Audit", [53], "Control", "Check whether a work area shows its status, standards and problems at a glance and whether the boards drive action.", "tools"], ["control-reaction-plan", "Control Plan and Reaction Plan", [50, 51], "Control", "Write a control plan with the characteristic, specification, measurement, sampling, control method and reaction plan for each key step, and check it is complete.", "tools"], ["oee-tpm", "OEE Calculator (Total Productive Maintenance)", [52], "Control", "Compute availability, performance, quality and OEE from a shift’s data and see the time lost to each of the big loss types.", "tools"], ["project-closure-lessons", "Project Closure and Lessons Learned", [54], "Control", "Compare results with the goal, check the handover checklist and record lessons learned, then copy a closure summary.", "tools"], ["sigma-dpmo", "Sigma Level and DPMO Calculator", [23], "Measure", "Turn defect counts into DPU, DPMO, yield and sigma level, with or without the 1.5σ shift.", "calculators"], ["process-capability", "Process Capability Calculator (Cp, Cpk)", [22], "Measure", "Compare your process spread and centring with the specification limits and estimate parts per million out of spec.", "calculators"], ["gage-rr", "Gage R&R Calculator", [15], "Measure", "Judge a measurement system from its repeatability, reproducibility and part-to-part variation.", "calculators"], ["fmea-board", "FMEA Risk Priority Board", [32], "Analyze", "Score failure modes for severity, occurrence and detection, see the RPN and sort by risk.", "calculators"]];
+  function kitFor(i) { return KIT.filter(function (k) { return k[2].indexOf(i) >= 0; }); }
+  function kitLinks(i) {
+    var l = kitFor(i); if (!l.length) return '';
+    return '<div class="kit-links"><span class="muted">Interactive:</span> ' + l.map(function (k) { return '<a href="' + TOOLS_BASE + k[5] + '/' + k[0] + '.html" target="_blank" rel="noopener">' + esc(k[1]) + '</a>'; }).join(' · ') + '</div>';
+  }
+  function renderKit() {
+    var ORDER = ['Define', 'Measure', 'Analyze', 'Improve', 'Control'], h = '';
+    ORDER.forEach(function (ph) {
+      var sub = KIT.filter(function (k) { return k[5] === 'tools' && k[3] === ph; });
+      if (!sub.length) return;
+      h += '<h3 class="kit-phase">' + ph + '</h3><div class="kit-grid">' + sub.map(function (k) {
+        return '<a class="kit-card" href="' + TOOLS_BASE + 'tools/' + k[0] + '.html" target="_blank" rel="noopener"><h3>' + esc(k[1]) + '</h3><p>' + esc(k[4]) + '</p></a>';
+      }).join('') + '</div>';
+    });
+    $('#kitGrid').innerHTML = h;
+    $('#kitAll').setAttribute('href', TOOLS_BASE);
+  }
+
+  /* ----- quiz ----- */
+  var Q = null, QS = { phase: 'ALL', len: '10' };
+  function phaseOpts(sel, all) {
+    return [['ALL', all || 'All phases']].concat(PHASES.map(function (p) { return [p.code, p.name]; })).map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === sel ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('');
+  }
+  function startQuiz(list) {
+    var pool = list || QUIZ.map(function (q, i) { return i; }).filter(function (i) { return QS.phase === 'ALL' || QUIZ[i][0] === QS.phase; });
+    shuffle(pool);
+    if (!list && QS.len !== 'all') pool = pool.slice(0, parseInt(QS.len, 10));
+    Q = { n: 0, deck: pool.map(function (i) { var q = QUIZ[i]; var opts = q[2].map(function (t, k) { return { t: t, ok: k === q[3] }; }); shuffle(opts); return { i: i, phase: q[0], q: q[1], opts: opts, expl: q[4], picked: -1 }; }) };
+    drawQuiz();
+  }
+  function drawQuiz() {
+    var el = $('#quiz'), h = '';
+    if (!Q) {
+      var total = 0, ca = 0; Object.keys(S.quiz).forEach(function (k) { total += S.quiz[k].a; ca += S.quiz[k].c; });
+      h = '<div class="quiz-setup"><div class="field"><label for="qPhase">Topic</label><select id="qPhase">' + phaseOpts(QS.phase) + '</select></div>' +
+        '<div class="field"><label for="qLen">Length</label><select id="qLen">' + [['10', '10 questions'], ['20', '20 questions'], ['all', 'All matching']].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === QS.len ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div>' +
+        '<button class="btn primary" type="button" id="qStart">Start quiz</button></div>' +
+        '<p class="note" style="margin-top:14px">' + (total ? 'You have answered ' + total + ' questions so far, ' + Math.round(ca / total * 100) + '% correct.' : 'Each answer shows an explanation straight away. Results are saved in this browser.') + ' Questions on a topic available: ' + QUIZ.filter(function (q) { return QS.phase === 'ALL' || q[0] === QS.phase; }).length + '.</p>';
+    } else if (Q.n >= Q.deck.length) {
+      var right = Q.deck.filter(function (x) { return x.picked >= 0 && x.opts[x.picked].ok; }).length, per = {};
+      Q.deck.forEach(function (x) { per[x.phase] = per[x.phase] || { a: 0, c: 0 }; per[x.phase].a++; if (x.picked >= 0 && x.opts[x.picked].ok) per[x.phase].c++; });
+      var missed = Q.deck.filter(function (x) { return !(x.picked >= 0 && x.opts[x.picked].ok); });
+      var pct = Math.round(right / Q.deck.length * 100);
+      h = '<div class="qmeta"><span>Results</span></div><div style="display:flex;gap:24px;align-items:baseline;flex-wrap:wrap"><span class="score-big">' + right + '/' + Q.deck.length + '</span><span class="muted">' + pct + '% correct. ' + (pct >= 80 ? 'Strong result.' : pct >= 60 ? 'Getting there. Review the missed items below.' : 'Go back to the phase tabs, then retry the missed ones.') + '</span></div>' +
+        '<div class="tbl-wrap" style="margin:18px 0"><table><thead><tr><th>Phase</th><th class="num">Correct</th><th class="num">Attempted</th></tr></thead><tbody>' + Object.keys(per).map(function (k) { return '<tr><td>' + PHASE_NAMES[k] + '</td><td class="num">' + per[k].c + '</td><td class="num">' + per[k].a + '</td></tr>'; }).join('') + '</tbody></table></div>';
+      if (missed.length) {
+        h += '<h3 style="margin-bottom:8px">To review</h3>' + missed.map(function (x) {
+          var good = x.opts.filter(function (o) { return o.ok; })[0].t;
+          return '<div class="explain" style="margin-bottom:10px"><b>' + esc(x.q) + '</b><br>Answer: ' + esc(good) + '<br><span class="muted">' + esc(x.expl) + '</span></div>';
+        }).join('');
+      }
+      h += '<div class="acts">' + (missed.length ? '<button class="btn primary" type="button" id="qRetry">Retry missed questions</button>' : '') + '<button class="btn" type="button" id="qNew">New quiz</button></div>';
+    } else {
+      var x = Q.deck[Q.n], answered = x.picked >= 0;
+      h = '<div class="qmeta"><span>Question ' + (Q.n + 1) + ' of ' + Q.deck.length + '</span><span class="tag">' + PHASE_NAMES[x.phase] + '</span></div><div class="bar" style="margin-bottom:16px"><i style="width:' + (Q.n / Q.deck.length * 100) + '%"></i></div><div class="qtext">' + esc(x.q) + '</div>';
+      h += x.opts.map(function (o, k) {
+        var cls = '';
+        if (answered) { if (o.ok) cls = ' right'; else if (k === x.picked) cls = ' wrong'; }
+        return '<button class="ans' + cls + '" type="button" data-k="' + k + '"' + (answered ? ' disabled' : '') + '><span class="l">' + 'ABCD'.charAt(k) + '</span><span>' + esc(o.t) + '</span></button>';
+      }).join('');
+      if (answered) h += '<div class="explain"><b>' + (x.opts[x.picked].ok ? 'Correct.' : 'Not quite.') + '</b> ' + esc(x.expl) + '</div>';
+      h += '<div class="qfoot"><button class="btn small" type="button" id="qQuit">End quiz</button>' + (answered ? '<button class="btn primary" type="button" id="qNext">' + (Q.n === Q.deck.length - 1 ? 'See results' : 'Next question') + '</button>' : '<span class="note">Pick an answer</span>') + '</div>';
+    }
+    el.innerHTML = h;
+  }
+  function wireQuiz() {
+    $('#quiz').addEventListener('change', function (e) {
+      if (e.target.id === 'qPhase') QS.phase = e.target.value;
+      if (e.target.id === 'qLen') QS.len = e.target.value;
+      if (!Q) drawQuiz();
+    });
+    $('#quiz').addEventListener('click', function (e) {
+      var t = e.target;
+      if (t.id === 'qStart') { QS.phase = $('#qPhase').value; QS.len = $('#qLen').value; startQuiz(); return; }
+      if (t.id === 'qNext') { Q.n++; drawQuiz(); $('#practice').scrollIntoView({ block: 'nearest' }); return; }
+      if (t.id === 'qQuit' || t.id === 'qNew') { Q = null; drawQuiz(); return; }
+      if (t.id === 'qRetry') { var miss = Q.deck.filter(function (x) { return !(x.picked >= 0 && x.opts[x.picked].ok); }).map(function (x) { return x.i; }); startQuiz(miss); return; }
+      var a = t.closest('.ans');
+      if (a && Q && !a.disabled) {
+        var x = Q.deck[Q.n]; x.picked = parseInt(a.getAttribute('data-k'), 10);
+        var st = S.quiz[x.phase] || { a: 0, c: 0 }; st.a++; if (x.opts[x.picked].ok) st.c++; S.quiz[x.phase] = st; save();
+        drawQuiz(); renderProgress();
+      }
+    });
+  }
+
+  /* ----- flashcards and glossary ----- */
+  var FC = { filter: 'ALL', order: [], pos: 0, flip: false };
+  function buildDeck() {
+    var idx = TERMS.map(function (t, i) { return i; }).filter(function (i) { return FC.filter === 'ALL' || TERMS[i][1] === FC.filter; });
+    FC.order = shuffle(idx.filter(function (i) { return !S.cards[TERMS[i][0]]; })).concat(shuffle(idx.filter(function (i) { return S.cards[TERMS[i][0]]; })));
+    FC.pos = 0; FC.flip = false;
+  }
+  function drawCards() {
+    $('#cardPhase').innerHTML = [['ALL', 'All terms']].concat(PHASES.map(function (p) { return [p.code, p.name]; })).map(function (o) { return '<button class="chip" type="button" data-v="' + o[0] + '" aria-pressed="' + (FC.filter === o[0]) + '">' + o[1] + '</button>'; }).join('');
+    var known = FC.order.filter(function (i) { return S.cards[TERMS[i][0]]; }).length, h = '';
+    if (FC.pos >= FC.order.length) {
+      h = '<div class="flash" style="cursor:default"><span class="term">Deck complete</span><span class="def">' + known + ' of ' + FC.order.length + ' terms marked as known.</span></div><div class="acts"><button class="btn primary" type="button" id="fcRestart">Study again</button></div>';
+    } else {
+      var t = TERMS[FC.order[FC.pos]];
+      h = '<button class="flash" type="button" id="fcFlip" aria-live="polite">' + (FC.flip ? '<span class="tag" style="align-self:flex-start">' + PHASE_NAMES[t[1]] + '</span><span class="term" style="font-size:1.1rem">' + esc(t[0]) + '</span><span class="def">' + esc(t[2]) + '</span>' : '<span class="tag" style="align-self:flex-start">' + PHASE_NAMES[t[1]] + '</span><span class="term">' + esc(t[0]) + '</span><span class="hint">Select to reveal the definition</span>') + '</button>' +
+        '<div class="acts"><button class="btn" type="button" id="fcNo">Still learning</button><button class="btn primary" type="button" id="fcYes">Got it</button></div><p class="note" style="margin-top:10px">Card ' + (FC.pos + 1) + ' of ' + FC.order.length + ' · ' + known + ' known in this deck</p>';
+    }
+    $('#flashArea').innerHTML = h;
+  }
+  function drawGlossary() {
+    var q = ($('#glSearch').value || '').trim().toLowerCase();
+    var list = TERMS.slice().sort(function (a, b) { return a[0].localeCompare(b[0]); }).filter(function (t) { return !q || (t[0] + ' ' + t[2]).toLowerCase().indexOf(q) >= 0; });
+    $('#glList').innerHTML = list.map(function (t) { return '<div><b>' + esc(t[0]) + '</b> <span class="tag">' + PHASE_NAMES[t[1]] + '</span><br>' + esc(t[2]) + '</div>'; }).join('') || '<div class="muted">No matching terms.</div>';
+  }
+  function wireCards() {
+    $('#cardPhase').addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (!b) return; FC.filter = b.getAttribute('data-v'); buildDeck(); drawCards(); });
+    $('#flashArea').addEventListener('click', function (e) {
+      var id = e.target.closest('button') ? e.target.closest('button').id : '';
+      if (id === 'fcFlip') { FC.flip = !FC.flip; drawCards(); return; }
+      if (id === 'fcRestart') { buildDeck(); drawCards(); return; }
+      if (id === 'fcYes' || id === 'fcNo') {
+        var key = TERMS[FC.order[FC.pos]][0];
+        if (id === 'fcYes') S.cards[key] = true; else delete S.cards[key];
+        save(); FC.pos++; FC.flip = false; drawCards(); renderProgress();
+      }
+    });
+    $('#glSearch').addEventListener('input', drawGlossary);
+  }
+
+  /* ----- plan and progress ----- */
+  function renderPlan() {
+    var wk = parseInt($('#planWeeks').value, 10), hr = parseFloat($('#planHours').value);
+    if (!(hr >= 1)) { $('#planBody').innerHTML = '<tr><td colspan="3" class="muted">Enter at least 1 hour per week.</td></tr>'; return; }
+    var rows = planSchedule(wk, hr);
+    $('#planBody').innerHTML = rows.map(function (r) {
+      var tot = r.items.reduce(function (a, i) { return a + i.h; }, 0);
+      return '<tr><td class="mono">Week ' + r.week + '</td><td>' + (r.kind === 'review' ? '<span class="tag">Review</span>' : '') + r.items.map(function (i) { return esc(i.name) + (r.kind === 'review' ? '' : ' <span class="muted">(' + fmt(i.h, 1).replace('.0', '') + ' h)</span>'); }).join(', ') + '</td><td class="num">' + fmt(tot, 1).replace('.0', '') + '</td></tr>';
+    }).join('');
+  }
+  function renderProgress() {
+    var totalChecks = 0, doneChecks = 0;
+    PHASES.forEach(function (p) { totalChecks += p.deliverables.length; p.deliverables.forEach(function (d, i) { if (S.checks[p.code + i]) doneChecks++; }); });
+    var qa = 0, qc = 0; Object.keys(S.quiz).forEach(function (k) { qa += S.quiz[k].a; qc += S.quiz[k].c; });
+    var known = TERMS.filter(function (t) { return S.cards[t[0]]; }).length;
+    var p1 = doneChecks / totalChecks, p2 = qa ? qc / qa : 0, p3 = known / TERMS.length;
+    var all = Math.round((p1 + p2 + p3) / 3 * 100);
+    $('#progressPill').textContent = 'Progress ' + all + '%';
+    $('#meters').innerHTML = [
+      ['Deliverables ticked', doneChecks + ' / ' + totalChecks, p1, 'Across all six phase tabs'],
+      ['Quiz accuracy', qa ? Math.round(p2 * 100) + '%' : '0%', p2, qa ? qa + ' questions answered' : 'No questions answered yet'],
+      ['Flashcards known', known + ' / ' + TERMS.length, p3, 'Terms marked “Got it”']
+    ].map(function (m) { return '<div class="meter"><span class="eyebrow">' + m[0] + '</span><br><b>' + m[1] + '</b><div class="bar"><i style="width:' + Math.round(m[2] * 100) + '%"></i></div><span class="note">' + m[3] + '</span></div>'; }).join('');
+    $('#phaseRows').innerHTML = PHASES.map(function (p) {
+      var s = S.quiz[p.code] || { a: 0, c: 0 }, pc = s.a ? s.c / s.a : 0;
+      return '<div class="prow"><span>' + p.name + '</span><div class="bar"><i style="width:' + Math.round(pc * 100) + '%;background:' + (s.a && pc < 0.6 ? 'var(--bad)' : s.a && pc < 0.8 ? 'var(--warn)' : 'var(--accent)') + '"></i></div><span class="n">' + (s.a ? s.c + '/' + s.a : 'none yet') + '</span></div>';
+    }).join('');
+    $('#quizIntro').textContent = QUIZ.length + ' original questions across the six areas, with an explanation for every answer. Pick a topic to drill, or run a mixed set. A weak phase shows up in the study plan below.';
+  }
+  var resetArmed = false, resetTimer = null;
+  function wirePlan() {
+    $('#planWeeks').addEventListener('change', renderPlan);
+    $('#planHours').addEventListener('input', renderPlan);
+    $('#resetBtn').addEventListener('click', function () {
+      var b = this;
+      if (!resetArmed) { resetArmed = true; b.textContent = 'Click again to erase progress'; resetTimer = setTimeout(function () { resetArmed = false; b.textContent = 'Reset my progress'; }, 4000); return; }
+      clearTimeout(resetTimer); resetArmed = false; b.textContent = 'Reset my progress';
+      S = { checks: {}, quiz: {}, cards: {} }; save();
+      renderPhase(); renderProgress(); buildDeck(); drawCards(); Q = null; drawQuiz();
+    });
+  }
+
+  /* ----- init ----- */
+  renderStats(); heroChart(); renderFlow();
+  renderTabs(); renderPhase(); wirePhases();
+  renderFinder(); wireFinder(); renderChoosers();
+  renderKit();
+  drawQuiz(); wireQuiz();
+  buildDeck(); drawCards(); drawGlossary(); wireCards();
+  renderPlan(); wirePlan(); renderProgress();
+})();
+
+</script>
+
+</html>
