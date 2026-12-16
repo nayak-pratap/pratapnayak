@@ -3,8 +3,10 @@
   var L = [
     ['/tools', '← Tool library'],
     ['index.html', 'Home'],
-    ['spc.html', 'SPC'], ['fmea.html', 'FMEA'], ['sigma.html', 'DPMO'], ['pareto.html', 'Pareto'],
-    ['oee.html', 'OEE and takt'], ['vsm.html', 'VSM'], ['selector.html', 'Selector']
+    ['spc.html', 'SPC'], ['fmea.html', 'FMEA'], ['sigma.html', 'DPMO'], ['grr.html', 'Gage R&R'], ['pareto.html', 'Pareto'],
+    ['eightd.html', '8D'], ['ppap.html', 'PPAP'], ['qfd.html', 'QFD'],
+    ['a3.html', 'A3'], ['kaizen.html', 'Kaizen'], ['changeover.html', 'Changeover'],
+    ['oee.html', 'OEE and takt'], ['kanban.html', 'WIP simulator'], ['vsm.html', 'VSM'], ['selector.html', 'Selector']
   ];
   var here = (location.pathname.split('/').pop() || 'index.html');
   var el = document.getElementById('nav');
