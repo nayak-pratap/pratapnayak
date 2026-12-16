@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Specification — Cost-per-Part Business Case</title>
+<meta name="description" content="Specification for the cost-per-part business case calculator: purpose, audience, scope, inputs, the four calculation modules, outputs, a verified worked example, and the weaknesses it is designed around.">
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url("/fonts/bricolage-grotesque.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url("/fonts/instrument-sans.woff2") format("woff2");font-weight:400 700;font-stretch:75% 100%;font-style:normal;font-display:swap}
+:root{--bg:#f8f7f3;--surface:#ffffff;--ink:#142d32;--muted:#56666a;--line:#dce2dc;
+--accent:#27634e;--accent-soft:#d5ebdc;--radius:10px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f2226;--surface:#142d32;
+--ink:#eef2ed;--muted:#93a89f;--line:#2c4a4e;--accent:#bde4ce;--accent-soft:#1d3a3b;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding:28px 0 8px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.crumb{font-size:.85rem;margin:0 0 14px}
+.crumb a{color:var(--accent);text-decoration:none;font-weight:600}
+.crumb a:hover{text-decoration:underline;text-underline-offset:3px}
+h1,h2,h3{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;line-height:1.2}
+h1{font-size:1.6rem;margin:0 0 6px}
+h2{font-size:1.2rem;margin:34px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+h3{font-size:1rem;margin:22px 0 6px}
+.meta{color:var(--muted);font-size:.85rem;margin:0 0 4px}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin:14px 0;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+padding:12px 14px;overflow-x:auto;font-size:.9rem;line-height:1.5}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+footer{margin:40px 0 50px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+</style></head>
+<body><div class="wrap">
+<header>
+  <p class="crumb"><a href="index.html">&larr; Cost-per-Part Business Case</a></p>
+  <h1>Specification</h1>
+  <p class="meta">Purpose, scope, inputs, calculation modules, outputs and a pressure test</p>
+</header>
+<main>
+<h2>1. Purpose</h2>
+<p>Turn a cutting-tool trial into a go/no-go financial decision. The user enters the cost and performance of the current tool and a proposed tool. The calculator returns cost per part for both, the saving, the break-even volume, and whether the decision still holds once the uncertainty in the trial data is taken into account.</p>
+<p><strong>One-line pitch:</strong> "From 'this grade lasts longer' to 'this saves X per part and pays back in Y parts', with a confidence check."</p>
+<h2>2. Who it is for</h2>
+<table>
+<thead>
+<tr>
+<th>User</th>
+<th>Question they bring</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Applications / process engineer</td>
+<td>Is the new grade worth recommending, and how do I show it?</td>
+</tr>
+<tr>
+<td>Plant or production manager</td>
+<td>Will it pay back, and is the trial evidence strong enough to approve?</td>
+</tr>
+<tr>
+<td>Finance partner</td>
+<td>What is the break-even volume and how sensitive is the case?</td>
+</tr>
+<tr>
+<td>Recruiter or hiring manager reviewing this work</td>
+<td>Can this person connect engineering data to a financial decision?</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Scope</h2>
+<p><strong>Version 1 (build this)</strong>
+- Cost per part for two tool options (current vs proposed)
+- Saving per part, annual saving, one-time cost, break-even parts, payback months, margin of safety
+- Confidence interval on tool life from trial data, flowing through to a pessimistic and optimistic case
+- Bottleneck switch: is cycle-time saving worth money on this machine?
+- Required trial sample size (a "Plan a trial" panel) and a sensitivity table that flexes each input by 10%
+- Plain-language verdict: Go / Conditional / No-go
+- Single page, works on a phone at the machine, no login, no backend, selectable currency symbol (default ₹)</p>
+<p><strong>Not in version 1 (parked)</strong>
+- NPV / IRR (time value of money is not covered in Trimester I; add in v2 once the finance material is covered)
+- Speeds, feeds, power and tool-life models (separate calculators in this library)
+- Saving and loading cases, PDF export, multi-operation parts</p>
+<h2>4. Inputs</h2>
+<p>All money in a user-selectable currency symbol (default ₹). All times in minutes.</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Field</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Machine</td>
+<td>Machine rate (per min)</td>
+<td>Fully loaded rate, not just labour</td>
+</tr>
+<tr>
+<td>Machine</td>
+<td>Bottleneck? (yes / no)</td>
+<td>If no, cycle-time saving is valued at the <em>time value factor</em> below</td>
+</tr>
+<tr>
+<td>Machine</td>
+<td>Time value factor (0 to 1)</td>
+<td>Default 1 if bottleneck, 0 if not; user can override</td>
+</tr>
+<tr>
+<td>Current tool</td>
+<td>Insert price</td>
+<td>Per insert</td>
+</tr>
+<tr>
+<td>Current tool</td>
+<td>Edges per insert</td>
+<td>Usable cutting edges</td>
+</tr>
+<tr>
+<td>Current tool</td>
+<td>Parts per edge (tool life)</td>
+<td>Mean from history</td>
+</tr>
+<tr>
+<td>Current tool</td>
+<td>Cycle time per part</td>
+<td>Includes cutting and non-cutting time</td>
+</tr>
+<tr>
+<td>Current tool</td>
+<td>Tool change time</td>
+<td>Per edge change</td>
+</tr>
+<tr>
+<td>Proposed tool</td>
+<td>Same five fields as above</td>
+<td></td>
+</tr>
+<tr>
+<td>Volume</td>
+<td>Annual part volume</td>
+<td></td>
+</tr>
+<tr>
+<td>One-time cost</td>
+<td>Requalification / trial / programming</td>
+<td>Treated as the amount to recover</td>
+</tr>
+<tr>
+<td>Trial data (optional)</td>
+<td>n edges tested, standard deviation</td>
+<td>Enables the confidence module. The trial mean is the proposed tool's parts per edge, so the two can never disagree</td>
+</tr>
+<tr>
+<td>Settings</td>
+<td>Confidence level (90 / 95 / 99%)</td>
+<td>Default 95%</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Calculation modules</h2>
+<h3>Module A: Cost per part</h3>
+<pre><code>Machine cost per part     = R x cycle_time
+Tool cost per part        = insert_price / (edges_per_insert x parts_per_edge)
+Tool change cost per part = R x tool_change_time / parts_per_edge
+Cost per part (CPP)       = machine + tool + tool change
+</code></pre>
+<p>Where the machine is not the bottleneck, the machine and tool-change terms use <code>R x time_value_factor</code> instead of <code>R</code>.</p>
+<p>Cost-driver view (ties to activity-based costing): report the three components separately so the user sees <em>which driver</em> produces the saving.</p>
+<h3>Module B: Decision metrics</h3>
+<pre><code>Saving per part       = CPP_current - CPP_proposed
+Annual saving         = saving_per_part x annual_volume
+Break-even parts      = one_time_cost / saving_per_part
+Payback (months)      = break_even_parts / (annual_volume / 12)
+Margin of safety      = (annual_volume - break_even_parts) / annual_volume
+</code></pre>
+<p>If saving per part is zero or negative, break-even is shown as "not reached" rather than a number. Sunk cost of existing tooling inventory is deliberately excluded (only future, differing costs count).</p>
+<h3>Module C: Confidence on trial data</h3>
+<p>Tool life from a small trial is uncertain, so the calculator uses the t-distribution (sigma is unknown):</p>
+<pre><code>CI for mean parts per edge = x_bar +/- t(alpha/2, df = n-1) x s / sqrt(n)
+</code></pre>
+<p>The low and high ends of the interval are run back through Modules A and B to give a <strong>pessimistic case</strong> (low end of the interval) and an <strong>optimistic case</strong> (high end).</p>
+<p>Sample-size helper (from the course formula, with a note that it assumes a normal distribution and a rough sigma):</p>
+<pre><code>n = (Z(alpha/2) x sigma / E)^2     # edges needed to estimate mean life within +/- E
+</code></pre>
+<h3>Module D: Verdict</h3>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Saving positive in the pessimistic case, and break-even inside the planning horizon</td>
+<td><strong>Go</strong></td>
+</tr>
+<tr>
+<td>Saving positive on the mean but not in the pessimistic case (or the interval reaches zero life)</td>
+<td><strong>Conditional</strong>: test more edges (shows the sample-size answer)</td>
+</tr>
+<tr>
+<td>Saving positive across the interval, but break-even needs more than a year of volume</td>
+<td><strong>Conditional</strong>: payback is beyond the horizon, so more testing will not help</td>
+</tr>
+<tr>
+<td>Saving positive on the mean, but no trial data entered</td>
+<td><strong>Conditional</strong>: uncertainty not assessed</td>
+</tr>
+<tr>
+<td>Saving zero or negative on the mean</td>
+<td><strong>No-go</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The planning horizon is one year of volume, applied to the expected case. The two extra Conditional rows were added during the build: they cover cases the first draft left undefined.</p>
+<h2>6. Outputs</h2>
+<ol>
+<li>Side-by-side table: cost per part by component, current vs proposed</li>
+<li>Headline numbers: saving per part, annual saving, break-even parts, payback months, margin of safety</li>
+<li>Three-case strip: pessimistic, expected, optimistic</li>
+<li>Verdict with a one-sentence reason</li>
+<li>"Edges to test" recommendation when the verdict is Conditional because of uncertainty</li>
+<li>Go/no-go gauge: the saving range against the break-even line</li>
+<li>Sensitivity table: payback when each input moves by 10%</li>
+<li>Plain-text summary the user can paste into an email or report</li>
+</ol>
+<h2>7. Worked example (verified in code)</h2>
+<p>Inputs: machine rate 30/min; current insert 450, 4 edges, 20 parts per edge, 4.0 min cycle; proposed insert 600, 4 edges, 35 parts per edge, 3.8 min cycle; 2 min tool change on both; 60,000 parts per year; one-time cost 150,000. Trial: n = 5, mean 35, s = 6, 95% confidence.</p>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Expected value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPP current</td>
+<td>128.625</td>
+</tr>
+<tr>
+<td>CPP proposed</td>
+<td>120.000</td>
+</tr>
+<tr>
+<td>Saving per part</td>
+<td>8.625</td>
+</tr>
+<tr>
+<td>Annual saving</td>
+<td>517,500</td>
+</tr>
+<tr>
+<td>Break-even parts</td>
+<td>17,391</td>
+</tr>
+<tr>
+<td>Payback</td>
+<td>3.5 months</td>
+</tr>
+<tr>
+<td>Margin of safety</td>
+<td>71.0%</td>
+</tr>
+<tr>
+<td>t critical (df = 4)</td>
+<td>2.776</td>
+</tr>
+<tr>
+<td>95% CI for parts per edge</td>
+<td>27.55 to 42.45</td>
+</tr>
+<tr>
+<td>CPP proposed at pessimistic life (27.55)</td>
+<td>121.62</td>
+</tr>
+<tr>
+<td>Saving per part, pessimistic</td>
+<td>7.00</td>
+</tr>
+<tr>
+<td>Break-even parts, pessimistic</td>
+<td>about 21,421</td>
+</tr>
+<tr>
+<td>Verdict</td>
+<td>Go</td>
+</tr>
+</tbody>
+</table>
+<p>Use these as the first automated test cases.</p>
+<h2>8. Pressure test: weaknesses to design around</h2>
+<ol>
+<li><strong>Small trials and skewed data.</strong> Tool life is often skewed (closer to a Weibull shape than a normal one), and n = 5 is thin. The tool must display a warning when n &lt; 10 and say the interval is approximate.</li>
+<li><strong>Only one input is uncertain in the model.</strong> Price, cycle time and volume are treated as exact. Add a simple sensitivity table (plus or minus 10% on each input) so the user sees which input moves the answer most.</li>
+<li><strong>The current tool's life is also an estimate.</strong> v1 treats it as fixed. v1.1 should accept trial data for both tools and use a two-sample (Welch) interval.</li>
+<li><strong>Cycle-time savings are only real at a bottleneck.</strong> The bottleneck switch handles this, and the verdict text must say which assumption was used.</li>
+<li><strong>Machine rate definition varies by company.</strong> Add a tooltip: use the fully loaded rate your finance team uses for decisions, and state it with the result.</li>
+<li><strong>Correctness on the shop floor.</strong> Verify against manufacturer recommendations. The tool makes an <em>economic</em> comparison, not a cutting-condition recommendation.</li>
+</ol>
+</main>
+<footer><p>Documentation for the cost-per-part calculator. A decision aid, not a forecast.</p></footer>
+</div></body></html>
