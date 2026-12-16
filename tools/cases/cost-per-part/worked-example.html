@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worked example — Cost-per-Part Business Case</title>
+<meta name="description" content="A worked cost-per-part comparison: inputs, cost per part, decision metrics and how firm the saving is.">
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url("/fonts/bricolage-grotesque.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url("/fonts/instrument-sans.woff2") format("woff2");font-weight:400 700;font-stretch:75% 100%;font-style:normal;font-display:swap}
+:root{--bg:#f8f7f3;--surface:#ffffff;--ink:#142d32;--muted:#56666a;--line:#dce2dc;
+--accent:#27634e;--accent-soft:#d5ebdc;--radius:10px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f2226;--surface:#142d32;
+--ink:#eef2ed;--muted:#93a89f;--line:#2c4a4e;--accent:#bde4ce;--accent-soft:#1d3a3b;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding:28px 0 8px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.crumb{font-size:.85rem;margin:0 0 14px}
+.crumb a{color:var(--accent);text-decoration:none;font-weight:600}
+.crumb a:hover{text-decoration:underline;text-underline-offset:3px}
+h1,h2,h3{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;line-height:1.2}
+h1{font-size:1.6rem;margin:0 0 6px}
+h2{font-size:1.2rem;margin:34px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+h3{font-size:1rem;margin:22px 0 6px}
+.meta{color:var(--muted);font-size:.85rem;margin:0 0 4px}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin:14px 0;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+padding:12px 14px;overflow-x:auto;font-size:.9rem;line-height:1.5}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+footer{margin:40px 0 50px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+</style></head>
+<body><div class="wrap">
+<header>
+  <p class="crumb"><a href="index.html">&larr; Cost-per-Part Business Case</a></p>
+  <h1>Worked example</h1>
+  <p class="meta">The example the calculator ships with, step by step</p>
+</header>
+<main>
+<p>The page loads with these numbers so you can see it work. All figures are synthetic and in rupees.</p>
+<h2>Inputs</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Current tool</th>
+<th>Proposed tool</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Insert price</td>
+<td>450</td>
+<td>600</td>
+</tr>
+<tr>
+<td>Edges per insert</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Parts per edge (tool life)</td>
+<td>20</td>
+<td>35</td>
+</tr>
+<tr>
+<td>Cycle time (min per part)</td>
+<td>4.0</td>
+<td>3.8</td>
+</tr>
+<tr>
+<td>Tool change time (min per edge change)</td>
+<td>2</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>Machine rate 30 per minute and the machine is the bottleneck. Volume 60,000 parts a year. One-time cost 150,000. Trial of the proposed tool: 5 edges tested, standard deviation 6, 95% confidence.</p>
+<h2>Cost per part</h2>
+<table>
+<thead>
+<tr>
+<th>Per part</th>
+<th>Current</th>
+<th>Proposed</th>
+<th>Saved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Machine time (30 x cycle time)</td>
+<td>120.00</td>
+<td>114.00</td>
+<td>6.00</td>
+</tr>
+<tr>
+<td>Insert (price / (edges x life))</td>
+<td>5.63</td>
+<td>4.29</td>
+<td>1.34</td>
+</tr>
+<tr>
+<td>Tool change (30 x 2 / life)</td>
+<td>3.00</td>
+<td>1.71</td>
+<td>1.29</td>
+</tr>
+<tr>
+<td><strong>Cost per part</strong></td>
+<td><strong>128.63</strong></td>
+<td><strong>120.00</strong></td>
+<td><strong>8.63</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>Decision metrics</h2>
+<ul>
+<li>Annual saving: 8.625 x 60,000 = <strong>517,500</strong></li>
+<li>Break-even: 150,000 / 8.625 = <strong>17,391 parts</strong></li>
+<li>Payback: 17,391 / (60,000 / 12) = <strong>3.5 months</strong></li>
+<li>Margin of safety: (60,000 - 17,391) / 60,000 = <strong>71%</strong></li>
+</ul>
+<h2>How firm is it?</h2>
+<p>With 5 edges the t value (4 degrees of freedom, 95%) is 2.776, so the half-width is 2.776 x 6 / sqrt(5) = 7.45. The interval for parts per edge is <strong>27.55 to 42.45</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Parts per edge</th>
+<th>Cost per part</th>
+<th>Saving per part</th>
+<th>Break-even</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pessimistic</td>
+<td>27.55</td>
+<td>121.62</td>
+<td>7.00</td>
+<td>21,421 parts</td>
+</tr>
+<tr>
+<td>Expected</td>
+<td>35.00</td>
+<td>120.00</td>
+<td>8.63</td>
+<td>17,391 parts</td>
+</tr>
+<tr>
+<td>Optimistic</td>
+<td>42.45</td>
+<td>118.95</td>
+<td>9.68</td>
+<td>15,499 parts</td>
+</tr>
+</tbody>
+</table>
+<p>The saving survives the pessimistic case and break-even is well inside a year, so the verdict is <strong>Go</strong>.</p>
+<h2>What the example teaches</h2>
+<p><strong>Most of the saving is cycle time.</strong> About 70% of the 8.63 comes from the 0.2 minute shorter cycle (6.00 of 8.63). Tool life, the thing the trial measured, accounts for the other 2.63. The sensitivity table shows the same thing: a 10% error in either cycle time is worth roughly 11 to 12 per part, more than the whole saving. Measure the cycle times, do not quote them.</p>
+<p><strong>It only counts if the machine is the bottleneck.</strong> Switch the bottleneck setting off and machine time stops counting as money. Only the insert cost differs: 5.63 against 4.29, a saving of 1.34 per part. Break-even becomes 112,000 parts, almost two years of volume, and the verdict changes to <strong>Conditional</strong> because payback is beyond a year.</p>
+<p><strong>A noisier trial changes the answer.</strong> Keep everything else and raise the trial standard deviation from 6 to 25. The interval widens to about 4.0 to 66.0 parts per edge, the pessimistic case now costs more per part than the current tool, and the verdict becomes <strong>Conditional</strong>. The calculator estimates that the saving only disappears if tool life falls below 14.4 parts per edge, and that testing about 4 more edges (9 in all) should settle it, if the spread stays similar.</p>
+<h2>Reproduce it</h2>
+<pre><code>npm test
+</code></pre>
+<p>runs <code>tests/calc.test.js</code>, which checks every number on this page.</p>
+</main>
+<footer><p>Documentation for the cost-per-part calculator. A decision aid, not a forecast.</p></footer>
+</div></body></html>

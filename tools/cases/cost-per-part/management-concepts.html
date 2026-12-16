@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where management concepts show up — Cost-per-Part Business Case</title>
+<meta name="description" content="The management concepts the cost-per-part calculator applies: fixed and variable cost, cost drivers, break-even and margin of safety, sunk and relevant cost, opportunity cost, bottlenecks, and confidence intervals.">
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url("/fonts/bricolage-grotesque.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url("/fonts/instrument-sans.woff2") format("woff2");font-weight:400 700;font-stretch:75% 100%;font-style:normal;font-display:swap}
+:root{--bg:#f8f7f3;--surface:#ffffff;--ink:#142d32;--muted:#56666a;--line:#dce2dc;
+--accent:#27634e;--accent-soft:#d5ebdc;--radius:10px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f2226;--surface:#142d32;
+--ink:#eef2ed;--muted:#93a89f;--line:#2c4a4e;--accent:#bde4ce;--accent-soft:#1d3a3b;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding:28px 0 8px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.crumb{font-size:.85rem;margin:0 0 14px}
+.crumb a{color:var(--accent);text-decoration:none;font-weight:600}
+.crumb a:hover{text-decoration:underline;text-underline-offset:3px}
+h1,h2,h3{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;line-height:1.2}
+h1{font-size:1.6rem;margin:0 0 6px}
+h2{font-size:1.2rem;margin:34px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+h3{font-size:1rem;margin:22px 0 6px}
+.meta{color:var(--muted);font-size:.85rem;margin:0 0 4px}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin:14px 0;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+padding:12px 14px;overflow-x:auto;font-size:.9rem;line-height:1.5}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+footer{margin:40px 0 50px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+</style></head>
+<body><div class="wrap">
+<header>
+  <p class="crumb"><a href="index.html">&larr; Cost-per-Part Business Case</a></p>
+  <h1>Where management concepts show up</h1>
+  <p class="meta">The management ideas this calculator applies, in plain words</p>
+</header>
+<main>
+<p>This calculator was designed to carry shop-floor engineering questions through to a business decision. These are the management ideas it applies, in plain words. The concepts are standard; the examples are the calculator's own.</p>
+<table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Where it shows up in the calculator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fixed and variable costs</td>
+<td>Machine time is a cost that runs with every part. The one-time cost is the fixed amount to recover.</td>
+</tr>
+<tr>
+<td>Cost drivers (activity-based costing)</td>
+<td>Cost per part is split into machine time, insert and tool change, so you can see which driver produces the saving. Tool changes are an activity that cost money in proportion to how often they happen.</td>
+</tr>
+<tr>
+<td>Break-even and margin of safety (cost-volume-profit)</td>
+<td>Break-even parts is the one-time cost divided by the saving per part, the same shape as fixed cost divided by contribution margin. Margin of safety is the volume left after break-even.</td>
+</tr>
+<tr>
+<td>Sunk and relevant costs</td>
+<td>Only future costs that differ between the tools count. Tooling you already own is ignored.</td>
+</tr>
+<tr>
+<td>Opportunity cost</td>
+<td>Time on a machine that is not the bottleneck has no alternative use, so it is not counted as money.</td>
+</tr>
+<tr>
+<td>Bottlenecks and capacity (process analysis)</td>
+<td>The bottleneck switch: a shorter cycle only adds output if the machine limits output.</td>
+</tr>
+<tr>
+<td>Confidence intervals with unknown sigma</td>
+<td>The t-based interval around the trial's average tool life.</td>
+</tr>
+<tr>
+<td>Sample size for estimating a mean</td>
+<td>The "Plan a trial" panel and the edges-to-test estimate.</td>
+</tr>
+<tr>
+<td>Decision-making under uncertainty</td>
+<td>The pessimistic, expected and optimistic cases, and the Go, Conditional and No-go verdict.</td>
+</tr>
+<tr>
+<td>Sensitivity analysis</td>
+<td>The table that moves each input by 10% and shows what happens to payback.</td>
+</tr>
+<tr>
+<td>Descriptive, predictive and prescriptive analytics</td>
+<td>The calculator is prescriptive: it recommends an action from the data rather than only describing it.</td>
+</tr>
+</tbody>
+</table>
+<h2>Grouped by subject</h2>
+<ul>
+<li><strong>Management Accounting:</strong> fixed and variable costs, cost drivers, break-even and margin of safety, sunk and relevant costs.</li>
+<li><strong>Statistics:</strong> confidence intervals with unknown sigma, sample size, decision under uncertainty, sensitivity analysis.</li>
+<li><strong>Operations:</strong> bottlenecks and capacity, opportunity cost.</li>
+<li><strong>Analytics:</strong> prescriptive. The calculator is rule-based; it uses no machine learning. AI extensions (a plain-language briefing, tool-life prediction from history, reading trial data from a spreadsheet) are ideas for later work, not features.</li>
+</ul>
+<h2>Not covered yet</h2>
+<p>Time value of money (NPV), the two-sample (Welch) comparison, skewed tool-life distributions, queues and inventory.</p>
+</main>
+<footer><p>Documentation for the cost-per-part calculator. A decision aid, not a forecast.</p></footer>
+</div></body></html>

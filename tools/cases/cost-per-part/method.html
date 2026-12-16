@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Method — Cost-per-Part Business Case</title>
+<meta name="description" content="Formulas, assumptions and limits behind the cost-per-part business case: cost per part, decision metrics, confidence on trial data, verdict rules and sensitivity.">
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url("/fonts/bricolage-grotesque.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url("/fonts/instrument-sans.woff2") format("woff2");font-weight:400 700;font-stretch:75% 100%;font-style:normal;font-display:swap}
+:root{--bg:#f8f7f3;--surface:#ffffff;--ink:#142d32;--muted:#56666a;--line:#dce2dc;
+--accent:#27634e;--accent-soft:#d5ebdc;--radius:10px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f2226;--surface:#142d32;
+--ink:#eef2ed;--muted:#93a89f;--line:#2c4a4e;--accent:#bde4ce;--accent-soft:#1d3a3b;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding:28px 0 8px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.crumb{font-size:.85rem;margin:0 0 14px}
+.crumb a{color:var(--accent);text-decoration:none;font-weight:600}
+.crumb a:hover{text-decoration:underline;text-underline-offset:3px}
+h1,h2,h3{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;line-height:1.2}
+h1{font-size:1.6rem;margin:0 0 6px}
+h2{font-size:1.2rem;margin:34px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+h3{font-size:1rem;margin:22px 0 6px}
+.meta{color:var(--muted);font-size:.85rem;margin:0 0 4px}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin:14px 0;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+padding:12px 14px;overflow-x:auto;font-size:.9rem;line-height:1.5}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+footer{margin:40px 0 50px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+</style></head>
+<body><div class="wrap">
+<header>
+  <p class="crumb"><a href="index.html">&larr; Cost-per-Part Business Case</a></p>
+  <h1>Method</h1>
+  <p class="meta">Formulas, assumptions and limits</p>
+</header>
+<main>
+<p>How the Cost-per-Part Business Case Calculator reaches its answer, what it assumes, and where it can mislead you. Everything here is implemented in <code>calc.js</code> and covered by <code>tests/calc.test.js</code>.</p>
+<h2>1. Cost per part</h2>
+<pre><code>Machine cost per part     = R x cycle_time
+Tool cost per part        = insert_price / (edges_per_insert x parts_per_edge)
+Tool change cost per part = R x tool_change_time / parts_per_edge
+Cost per part             = machine + tool + tool change
+</code></pre>
+<ul>
+<li><code>R</code> is the effective machine rate: the machine rate you enter multiplied by the <em>share of machine time counted as money</em> (see section 5).</li>
+<li>One edge change happens every <code>parts_per_edge</code> parts, which is why the change time is divided by tool life.</li>
+<li>The three components are reported separately so you can see which one produces the saving.</li>
+</ul>
+<h2>2. Decision metrics</h2>
+<pre><code>Saving per part  = cost_per_part_current - cost_per_part_proposed
+Annual saving    = saving_per_part x parts_per_year
+Break-even parts = one_time_cost / saving_per_part
+Payback (months) = break_even_parts / (parts_per_year / 12)
+Margin of safety = (parts_per_year - break_even_parts) / parts_per_year
+</code></pre>
+<ul>
+<li>If the saving per part is zero or negative, break-even is shown as "Not reached" rather than a number.</li>
+<li>Margin of safety here is the share of a year's volume left after break-even. It goes negative when break-even needs more than a year of parts.</li>
+<li>The cost of tooling you already own is a sunk cost and is left out on purpose. Only future costs that differ between the two options count.</li>
+</ul>
+<h2>3. How firm is the saving?</h2>
+<p>Tool life from a small trial is an estimate, so the calculator puts an interval around it. Because the population standard deviation is unknown and estimated from the trial, it uses the t-distribution:</p>
+<pre><code>interval = mean +/- t(alpha/2, df = n - 1) x s / sqrt(n)
+</code></pre>
+<ul>
+<li><code>mean</code> is the proposed tool's parts per edge, <code>s</code> is the trial standard deviation, <code>n</code> is the number of edges tested.</li>
+<li>Confidence levels offered: 90%, 95%, 99%.</li>
+<li>t values for 1 to 30 degrees of freedom come from an exact table. Beyond 30 a Cornish-Fisher expansion is used; checked against scipy it differs from the exact value by 0.00001 or less for 31 to 2,000 degrees of freedom.</li>
+<li>The low end of the interval is run back through the cost model to give the <strong>pessimistic case</strong>, and the high end gives the <strong>optimistic case</strong>. The expected case uses the trial mean.</li>
+</ul>
+<h3>Edges to test</h3>
+<p>When the saving is positive on average but not at the pessimistic end, the calculator estimates how many edges would settle it:</p>
+<pre><code>zero_saving_life = (insert_p / edges_p + R x change_p) / (CPP_current - R x cycle_p)
+margin           = trial_mean - zero_saving_life
+</code></pre>
+<p><code>zero_saving_life</code> is the proposed tool life at which the saving is exactly zero. The answer is the smallest <code>n</code> for which <code>t(n - 1) x s / sqrt(n) &lt;= margin</code>, assuming the mean and standard deviation stay as observed.</p>
+<p>The course formula <code>n = (Z x sigma / E)^2</code> is shown alongside as a cross-check. It uses the normal distribution, so it tends to give a smaller number than the t-based figure, because with a small sample the critical value is larger than Z. The t-based figure is the one used for the recommendation because it matches the interval the calculator actually draws.</p>
+<h2>4. Verdict rules</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Expected saving is zero or negative</td>
+<td><strong>No-go</strong></td>
+</tr>
+<tr>
+<td>Expected saving is positive, no trial data entered</td>
+<td><strong>Conditional</strong>: uncertainty not assessed</td>
+</tr>
+<tr>
+<td>Saving stays positive at the low end of the interval, and break-even falls inside one year of volume</td>
+<td><strong>Go</strong></td>
+</tr>
+<tr>
+<td>Saving stays positive at the low end of the interval, but break-even needs more than a year of volume</td>
+<td><strong>Conditional</strong>: payback is the issue, not the data</td>
+</tr>
+<tr>
+<td>Saving is positive on average but not at the low end (or the interval reaches zero tool life)</td>
+<td><strong>Conditional</strong>: more trial edges needed</td>
+</tr>
+</tbody>
+</table>
+<p>The one-year horizon is applied to the expected case.</p>
+<h2>5. The bottleneck switch</h2>
+<p>A shorter cycle time is only worth money if the machine limits how many good parts you can make. If it does not (the machine is not the bottleneck), the saved minutes do not turn into extra parts, so counting them overstates the saving.</p>
+<p>The calculator therefore multiplies the machine rate by a <em>share of machine time counted as money</em>:</p>
+<ul>
+<li>1 when the machine is the bottleneck (default)</li>
+<li>0 when it is not</li>
+<li>any value between 0 and 1 if only part of the time has a use</li>
+</ul>
+<p>With a share of 0, only the insert cost differs between the two tools. See <code>worked-example.md</code> for how much this can change a verdict.</p>
+<h2>6. Sensitivity</h2>
+<p>For each input the calculator recomputes the expected case with that input 10% lower and 10% higher, everything else unchanged, and shows the payback in months. Rows are ordered by how far payback moves. "Not reached" means the saving disappears at that value.</p>
+<h2>7. Limits</h2>
+<ol>
+<li><strong>Skewed tool-life data.</strong> Tool life is often skewed (closer to a Weibull shape than a normal one), and the interval assumes it is roughly normal. A warning appears when fewer than 10 edges were tested.</li>
+<li><strong>Only one input has an interval.</strong> Prices, cycle times, volume and the current tool's parts per edge are treated as exact. The sensitivity table is the guard against that. Treating the current tool's life as uncertain too (a two-sample comparison) is planned for v1.1.</li>
+<li><strong>The interval is for the average, not for individual edges.</strong> It says nothing about how often a single edge will fail early.</li>
+<li><strong>One operation, one part number.</strong> No part mix, scrap, or interaction between operations.</li>
+<li><strong>No time value of money.</strong> Payback is simple payback. NPV and IRR are planned for a later version.</li>
+<li><strong>A single machine rate.</strong> Its definition (what overheads are in it) is your responsibility. Use the fully loaded rate your finance team uses for decisions, and state it when you share the result.</li>
+<li><strong>A steady saving.</strong> Break-even assumes the saving per part is the same for every part, with no learning curve and no price change.</li>
+<li><strong>Economics only.</strong> The calculator compares costs. It does not say whether the proposed tool can run safely at the stated cycle time and conditions. Verify those against the manufacturer's recommendations.</li>
+</ol>
+</main>
+<footer><p>Documentation for the cost-per-part calculator. A decision aid, not a forecast.</p></footer>
+</div></body></html>
