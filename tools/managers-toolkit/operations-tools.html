@@ -32,7 +32,7 @@
 <h3 class="mini-h">How to read the result</h3><ul class="plain"><li>Round the EOQ to a practical pack or pallet size; cost barely moves.</li><li>Safety stock rises with lead time, demand variation and service level. Shortening lead time is the best lever.</li></ul>
 <h3 class="mini-h">Formulas</h3><ul class="plain mono"><li>EOQ = √(2·D·S / H)</li><li>Safety stock = z·σ·√LT</li><li>Reorder point = demand during lead time + safety stock</li><li>Cost = (D/Q)·S + (Q/2)·H</li></ul>
 <h3 class="mini-h">Watch out for</h3><ul class="plain"><li>EOQ assumes constant demand and no quantity discounts.</li><li>Use the same time unit for demand deviation and lead time.</li></ul>
-<h3 class="mini-h">Source and basis</h3><ul class="plain"><li>B.Tech: <i>ET ZC343 Operations Management</i>, lecture <i>Ordering Quantities</i>, and <i>ET ZC416 Production Planning and Control</i>, lectures on inventory (Sem VII).</li></ul>
+<h3 class="mini-h">Source and basis</h3><ul class="plain"><li>Standard inventory-management practice: ordering quantities, reorder point and safety stock.</li></ul>
 </div></section>
 <section class="unnumbered tk-sec" id="abc-analysis"><div class="section-head-plain"><h2>ABC (Pareto) inventory classification</h2></div><div class="body-inset">
 <p class="group-intro">Rank items by annual usage value and split them into A, B and C classes so effort and control go where the money is.</p>
@@ -43,7 +43,7 @@
 <h3 class="mini-h">How to read the result</h3><ul class="plain"><li>A short A class (often 10–20% of items) holding most of the value is normal.</li><li>High-value but critical C items still need a safety stock policy; value is not criticality.</li></ul>
 <h3 class="mini-h">Formulas</h3><ul class="plain mono"><li>Annual value = demand × unit cost</li><li>Class by cumulative % of total value</li></ul>
 <h3 class="mini-h">Watch out for</h3><ul class="plain"><li>Classify using at least 12 months of data.</li><li>Add a criticality flag (VED analysis) for items where a stock-out stops the line.</li></ul>
-<h3 class="mini-h">Source and basis</h3><ul class="plain"><li>B.Tech: <i>ET ZC343 Operations Management</i>, lecture <i>Ordering Quantities</i>, and <i>ET ZC416 Production Planning and Control</i>, lectures on inventory (Sem VII). ABC classification follows standard Pareto inventory practice.</li></ul>
+<h3 class="mini-h">Source and basis</h3><ul class="plain"><li>Standard inventory-management practice. ABC classification follows standard Pareto inventory practice.</li></ul>
 </div></section>
 <section class="unnumbered tk-sec" id="forecasting"><div class="section-head-plain"><h2>Demand forecasting (moving average and exponential smoothing)</h2></div><div class="body-inset">
 <p class="group-intro">Forecast next period demand from history, compare methods and see which one has the lowest error.</p>
@@ -54,7 +54,7 @@
 <h3 class="mini-h">How to read the result</h3><ul class="plain"><li><b>MAD</b> is the average miss in units; <b>MAPE</b> is the average miss in percent.</li><li>A very high α behaves like "last period"; a low α smooths noise but lags.</li></ul>
 <h3 class="mini-h">Formulas</h3><ul class="plain mono"><li>MA: Fₜ = (Dₜ₋₁ + … + Dₜ₋ₖ) / k</li><li>ES: Fₜ = α·Dₜ₋₁ + (1 − α)·Fₜ₋₁</li><li>MAD = mean |D − F|;  MAPE = mean(|D − F| / D)</li></ul>
 <h3 class="mini-h">Watch out for</h3><ul class="plain"><li>Do not compare forecasts over different time spans.</li><li>Seasonality needs a seasonal method, not these.</li></ul>
-<h3 class="mini-h">Source and basis</h3><ul class="plain"><li>B.Tech: <i>ET ZC416 Production Planning and Control</i>, forecasting lectures 3 and 4 (moving average, exponential smoothing, error measures).</li></ul>
+<h3 class="mini-h">Source and basis</h3><ul class="plain"><li>Standard forecasting practice: moving average, exponential smoothing and error measures.</li></ul>
 </div></section>
 <section class="unnumbered tk-sec" id="line-balancing"><div class="section-head-plain"><h2>Assembly line balancing</h2></div><div class="body-inset">
 <p class="group-intro">Group tasks into workstations to meet a target output, using the largest-candidate rule, and see efficiency and idle time.</p>
@@ -65,7 +65,7 @@
 <h3 class="mini-h">How to read the result</h3><ul class="plain"><li>Any station near the takt line is the bottleneck. Stations far below it have slack you can use.</li><li>Efficiency = total work ÷ (stations × takt).</li></ul>
 <h3 class="mini-h">Formulas</h3><ul class="plain mono"><li>Takt = available time / required output</li><li>Min stations = ⌈ Σ times / takt ⌉</li><li>Efficiency = Σ times / (n·takt)</li></ul>
 <h3 class="mini-h">Watch out for</h3><ul class="plain"><li>A task longer than the takt cannot fit. Split it or duplicate stations.</li><li>Use realistic productive minutes after breaks and changeovers.</li></ul>
-<h3 class="mini-h">Source and basis</h3><ul class="plain"><li>B.Tech: <i>ET ZC416 Production Planning and Control</i>, lectures 13 and 14 (assembly-line balancing).</li></ul>
+<h3 class="mini-h">Source and basis</h3><ul class="plain"><li>Standard assembly-line balancing practice.</li></ul>
 </div></section>
 <section class="unnumbered tk-sec" id="cpm-pert"><div class="section-head-plain"><h2>Project schedule: critical path (CPM and PERT)</h2></div><div class="body-inset">
 <p class="group-intro">Find the project duration, the critical path and the slack of each activity, with optional PERT three-point estimates.</p>
@@ -76,7 +76,7 @@
 <h3 class="mini-h">How to read the result</h3><ul class="plain"><li>Put your best people and attention on the critical path.</li><li>Activities with slack can start late without delaying the project, up to their slack.</li></ul>
 <h3 class="mini-h">Formulas</h3><ul class="plain mono"><li>Expected time te = (o + 4m + p) / 6</li><li>Variance = ((p − o) / 6)²</li><li>ES = max EF of predecessors; EF = ES + te</li><li>LF = min LS of successors; slack = LS − ES</li><li>P(finish ≤ D) = Φ((D − T) / σ)</li></ul>
 <h3 class="mini-h">Watch out for</h3><ul class="plain"><li>A second near-critical path can become critical when estimates move.</li><li>Resource limits are not in CPM: check the people and machines too.</li></ul>
-<h3 class="mini-h">Source and basis</h3><ul class="plain"><li>B.Tech: <i>ENGG ZC242</i> notes on CPM / PERT and <i>ET ZC423 Essentials of Project Management</i>.</li></ul>
+<h3 class="mini-h">Source and basis</h3><ul class="plain"><li>Standard CPM and PERT project-scheduling practice.</li></ul>
 </div></section>
 <section class="unnumbered tk-sec" id="break-even"><div class="section-head-plain"><h2>Break-even and make-or-buy</h2></div><div class="body-inset">
 <p class="group-intro">Find the volume where revenue covers cost, or compare two options with different fixed and variable costs.</p>
@@ -87,7 +87,7 @@
 <h3 class="mini-h">How to read the result</h3><ul class="plain"><li>Margin of safety shows how far volume can fall before losing money.</li><li>A large fixed cost is fine if you are sure of the volume; otherwise prefer variable cost.</li></ul>
 <h3 class="mini-h">Formulas</h3><ul class="plain mono"><li>Break-even = Fixed / (Price − Variable)</li><li>Crossover = (F_A − F_B) / (V_B − V_A)</li><li>Profit = (Price − V)·Q − F</li></ul>
 <h3 class="mini-h">Watch out for</h3><ul class="plain"><li>Fixed costs are only fixed within a volume range.</li><li>Do not forget quality, lead-time and risk differences in make-or-buy.</li></ul>
-<h3 class="mini-h">Source and basis</h3><ul class="plain"><li>Standard break-even and make-or-buy analysis (cost-volume-profit), as used in B.Tech <i>ET ZC343 Operations Management</i> and <i>ET ZC423 Project Management</i>.</li></ul>
+<h3 class="mini-h">Source and basis</h3><ul class="plain"><li>Standard break-even and make-or-buy analysis (cost-volume-profit).</li></ul>
 </div></section>
 <section class="unnumbered tk-sec" id="earned-value"><div class="section-head-plain"><h2>Earned value: cost and schedule performance</h2></div><div class="body-inset">
 <p class="group-intro">Compare planned value, earned value and actual cost to get SPI, CPI and a forecast of the final cost and finish.</p>
@@ -98,7 +98,7 @@
 <h3 class="mini-h">How to read the result</h3><ul class="plain"><li>CPI and SPI below about 0.9 usually need a recovery plan.</li><li>A TCPI well above 1.1 means the original budget is no longer realistic.</li></ul>
 <h3 class="mini-h">Formulas</h3><ul class="plain mono"><li>PV = BAC·planned%;  EV = BAC·actual%</li><li>CPI = EV/AC;  SPI = EV/PV</li><li>EAC = BAC/CPI;  ETC = EAC − AC</li><li>TCPI = (BAC − EV)/(BAC − AC)</li></ul>
 <h3 class="mini-h">Watch out for</h3><ul class="plain"><li>EV needs an honest measure of % complete; "90% done" is often optimistic.</li><li>SPI in money terms becomes unreliable near the project end.</li></ul>
-<h3 class="mini-h">Source and basis</h3><ul class="plain"><li>Standard earned-value management practice, as in B.Tech <i>ET ZC423 Essentials of Project Management</i>.</li></ul>
+<h3 class="mini-h">Source and basis</h3><ul class="plain"><li>Standard earned-value management practice.</li></ul>
 </div></section>
 </div>
 <footer>Pratap Nayak · Formulas follow standard engineering and management practice and the B.Tech and MBA course material; default values are illustrative. <a href="index.html">Toolkit overview</a> · <a href="../../index.html">Back to portfolio</a></footer>

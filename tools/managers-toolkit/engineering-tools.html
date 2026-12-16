@@ -32,7 +32,7 @@
 <h3 class="mini-h">How to read the result</h3><ul class="plain"><li><b>Worst case</b> = every part at its limit in the unlucky direction. It is safe but expensive.</li><li><b>RSS</b> accepts a small risk for looser tolerances. State the assumed capability when you use it.</li><li>Tighten the top row of the contribution table first: it is the cheapest improvement.</li></ul>
 <h3 class="mini-h">Formulas</h3><ul class="plain mono"><li>Nominal = Σ (sign · nominal)</li><li>Worst case = nominal ± Σ tol</li><li>RSS = nominal ± √(Σ tol²)</li><li>Share of variation = tol² / Σ tol²</li></ul>
 <h3 class="mini-h">Watch out for</h3><ul class="plain"><li>The direction (+ or −) is the most common error. Draw the loop first.</li><li>Do not use RSS on a stack with fewer than 3 parts or with non-centred processes.</li><li>This is a one-dimensional stack. Angles and geometric tolerances need more advanced methods.</li></ul>
-<h3 class="mini-h">Source and basis</h3><ul class="plain"><li>Drive: <i>Mechanical Tolerance Stackup and Analysis</i> (Fischer); B.Tech <i>ET ZC341 / ENGG ZC242 Engineering Metrology</i> notes.</li></ul>
+<h3 class="mini-h">Source and basis</h3><ul class="plain"><li><i>Mechanical Tolerance Stackup and Analysis</i> (Fischer); standard engineering-metrology practice on limits, fits and tolerances.</li></ul>
 </div></section>
 <section class="unnumbered tk-sec" id="fits-and-limits"><div class="section-head-plain"><h2>Shaft and hole fit (clearance or interference)</h2></div><div class="body-inset">
 <p class="group-intro">Find the minimum and maximum clearance or interference between a shaft and hole and classify the fit.</p>
@@ -43,7 +43,7 @@
 <h3 class="mini-h">How to read the result</h3><ul class="plain"><li>Positive minimum clearance means every assembly slides.</li><li>Negative maximum clearance means every assembly needs force or heat.</li></ul>
 <h3 class="mini-h">Formulas</h3><ul class="plain mono"><li>Max clearance = hole max − shaft min</li><li>Min clearance = hole min − shaft max</li></ul>
 <h3 class="mini-h">Watch out for</h3><ul class="plain"><li>Deviations are from nominal and carry a sign.</li><li>Thermal growth and surface finish can change a fit in service.</li></ul>
-<h3 class="mini-h">Source and basis</h3><ul class="plain"><li>Drive: <i>Mechanical Tolerance Stackup and Analysis</i> (Fischer); B.Tech <i>ET ZC341 / ENGG ZC242 Engineering Metrology</i> notes.</li><li>B.Tech: <i>Engineering Measurements / Metrology</i> (limits, fits and tolerances).</li></ul>
+<h3 class="mini-h">Source and basis</h3><ul class="plain"><li><i>Mechanical Tolerance Stackup and Analysis</i> (Fischer); standard engineering-metrology practice on limits, fits and tolerances.</li><li>B.Tech: <i>Engineering Measurements / Metrology</i> (limits, fits and tolerances).</li></ul>
 </div></section>
 <section class="unnumbered tk-sec" id="reliability"><div class="section-head-plain"><h2>Reliability, MTBF, MTTR and availability</h2></div><div class="body-inset">
 <p class="group-intro">Compute failure rate, MTBF, availability and the probability a machine survives a mission time, for single items or series and parallel systems.</p>
@@ -54,7 +54,7 @@
 <h3 class="mini-h">How to read the result</h3><ul class="plain"><li><b>MTBF</b> is not a guaranteed life. At MTBF only ~37% survive.</li><li><b>Availability</b> improves by lengthening MTBF or shortening MTTR; repair speed is often the cheaper lever.</li></ul>
 <h3 class="mini-h">Formulas</h3><ul class="plain mono"><li>MTBF = operating hours / failures</li><li>MTTR = repair hours / failures</li><li>A = MTBF / (MTBF + MTTR)</li><li>R(t) = e^(−t/MTBF)</li><li>Series: R = Π Rᵢ;  Parallel: R = 1 − Π(1 − Rᵢ)</li></ul>
 <h3 class="mini-h">Watch out for</h3><ul class="plain"><li>Count only failures in the same operating context and with a consistent definition of "failure".</li><li>Wear-out failures do not follow a constant rate.</li></ul>
-<h3 class="mini-h">Source and basis</h3><ul class="plain"><li>B.Tech: <i>ENGG ZC242</i> MTTF / MTBF / MTTR notes and <i>ET ZC434 Quality, Reliability and Maintenance</i> reliability lecture (Sem VII).</li></ul>
+<h3 class="mini-h">Source and basis</h3><ul class="plain"><li>Standard reliability-engineering practice: MTTF, MTBF, MTTR and availability.</li></ul>
 </div></section>
 <section class="unnumbered tk-sec" id="process-capability"><div class="section-head-plain"><h2>Process capability (Cp, Cpk, ppm)</h2></div><div class="body-inset">
 <p class="group-intro">Turn your measured mean, spread and specification limits into Cp, Cpk, expected defect rate and sigma level.</p>
@@ -65,7 +65,7 @@
 <h3 class="mini-h">How to read the result</h3><ul class="plain"><li>A large gap between Cp and Cpk means the process is off centre: re-centre before investing in variation reduction.</li><li>If Cp itself is low, you need to reduce variation, not just shift the mean.</li></ul>
 <h3 class="mini-h">Formulas</h3><ul class="plain mono"><li>Cp = (USL − LSL) / 6σ</li><li>Cpk = min[(USL − μ)/3σ, (μ − LSL)/3σ]</li><li>ppm = [Φ((LSL−μ)/σ) + 1 − Φ((USL−μ)/σ)]·10⁶</li></ul>
 <h3 class="mini-h">Watch out for</h3><ul class="plain"><li>Cpk is meaningless if the process is not in control.</li><li>Use short-term (within) sigma for Cpk and overall sigma for Ppk.</li><li>Needs at least 30 well-spaced measurements for a reliable estimate.</li></ul>
-<h3 class="mini-h">Source and basis</h3><ul class="plain"><li>B.Tech: <i>ET ZC434</i> quality lectures (process capability, control) in your Sem VII folder; Drive Six Sigma material already used in the Black Belt pages.</li><li>Your Black Belt tools on GitHub (<code>ENG_MFG_Quality_Tools</code>) have SPC charts and Gage R&R.</li></ul>
+<h3 class="mini-h">Source and basis</h3><ul class="plain"><li>Standard process-capability and statistical process control practice.</li><li>The quality and flow tools on this site include SPC charts and Gage R&amp;R.</li></ul>
 </div></section>
 <section class="unnumbered tk-sec" id="sample-size"><div class="section-head-plain"><h2>Sample size and confidence interval</h2></div><div class="body-inset">
 <p class="group-intro">How many parts must you measure to estimate a mean or a defect rate within a chosen margin, and what range does your sample support?</p>
@@ -76,7 +76,7 @@
 <h3 class="mini-h">How to read the result</h3><ul class="plain"><li>Round up. If measuring is costly, accept a wider margin first.</li></ul>
 <h3 class="mini-h">Formulas</h3><ul class="plain mono"><li>Mean: n = (z·σ / E)²</li><li>Proportion: n = z²·p(1−p) / E²</li></ul>
 <h3 class="mini-h">Watch out for</h3><ul class="plain"><li>A sample is only valid if it is random and representative.</li><li>Small expected defect rates need large samples to see anything.</li></ul>
-<h3 class="mini-h">Source and basis</h3><ul class="plain"><li>B.Tech: <i>ET ZC434</i> quality lectures (process capability, control) in your Sem VII folder; Drive Six Sigma material already used in the Black Belt pages.</li></ul>
+<h3 class="mini-h">Source and basis</h3><ul class="plain"><li>Standard process-capability and statistical process control practice.</li></ul>
 </div></section>
 <section class="unnumbered tk-sec" id="unit-converter"><div class="section-head-plain"><h2>Engineering unit converter</h2></div><div class="body-inset">
 <p class="group-intro">Convert length, surface speed, force, pressure, power, torque, energy and temperature, including the metric and imperial pairs used in machining.</p>
