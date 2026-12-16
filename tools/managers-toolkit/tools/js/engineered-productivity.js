@@ -87,5 +87,5 @@ TK.tool({
     "Using long tool life because “inserts are expensive” often raises the total cost per part.",
     "A very long tool life can also mean the speed is too low to cover the machine burden rate."
   ],
-  source: ["<i>In Cut Optimization – Establishing Operating Conditions</i> (cutting-tool training deck). The Tp and Tc formulas are taken from that deck and reproduce its published chart — for example 11.67 min for a 5 min tool change at n = 0.30."]
+  source: ["Standard machining economics: tool life for maximum production (Tp) and for minimum cost (Tc), derived from the Taylor relation and the cost of a tool change. See M. C. Shaw, <i>Tool Life</i>, and Kalpakjian and Schmid, <i>Manufacturing Processes for Engineering Materials</i>. Default values are illustrative."]
 });

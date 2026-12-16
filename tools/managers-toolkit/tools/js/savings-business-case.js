@@ -88,5 +88,5 @@ TK.tool({
           "Include the extra tool or holder cost; leaving it out is the most common mistake in trial reports.",
           "The defaults are synthetic and only show how the tool works."],
   source: ["Standard capital-budgeting method (NPV and payback) applied to a tooling trial.",
-           "<i>In Cut Optimization – Establishing Operating Conditions</i> (cutting-tool training deck) for the cost structure. All default figures are synthetic."]
+           "Standard machining cost structure: burden rate, tool cost and tool-change time. All default figures are synthetic."]
 });

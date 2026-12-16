@@ -87,7 +87,7 @@ TK.tool({
         caption: "Power rises in a straight line with depth. Your cut is marked."
       })] : [],
       notes: [
-        "Rule of thumb from the cutting-tool training deck: <b>take the heaviest depth of cut, then the highest feed, then optimise the speed</b>. Speed has the strongest effect on tool life.",
+        "Standard rule of thumb: <b>take the heaviest depth of cut, then the highest feed, then optimise the speed</b>. Speed has the strongest effect on tool life.",
         "kc changes with chip thickness and tool geometry, so treat power as an estimate of about ±20%."
       ]
     };
@@ -112,6 +112,6 @@ TK.tool({
   ],
   source: [
     "<i>Metal Cutting</i> (Trent) and <i>Manufacturing Processes for Engineering Materials</i> (Kalpakjian and Schmid).",
-    "<i>In Cut Optimization – Establishing Operating Conditions</i> (cutting-tool training deck). Default values are illustrative."
+    "Default values are illustrative."
   ]
 });

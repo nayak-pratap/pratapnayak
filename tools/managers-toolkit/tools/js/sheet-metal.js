@@ -138,5 +138,5 @@ TK.tool({
           "k depends on material and tooling. Use measured values for production.",
           "Springback formulas assume pure bending; real tooling with pressure pads behaves differently."],
   source: ["<i>Manufacturing Processes for Engineering Materials</i> (Kalpakjian and Schmid), sheet-metal forming chapters.",
-           "<i>ET ZC235 Manufacturing Processes</i> course material. Default values are illustrative."]
+           "Standard sheet and plate metal practice: punch force, clearance, bending and springback. Default values are illustrative."]
 });

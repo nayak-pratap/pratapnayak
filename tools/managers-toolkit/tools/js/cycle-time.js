@@ -80,5 +80,5 @@ TK.tool({
           "Availability below 70% is usually a planning problem, not a machining problem.",
           "Averaged inspection time hides a bottleneck if every part is gauged on a busy CMM."],
   source: ["<i>Machining and CNC Technology</i> and <i>Fundamentals of Metal Machining and Machine Tools</i>.",
-           "<i>In Cut Optimization – Establishing Operating Conditions</i> (cutting-tool training deck). Default values are illustrative."]
+           "Default values are illustrative."]
 });

@@ -85,5 +85,5 @@ TK.tool({
   watch: ["Use the same wear limit and the same part quality when you measure tool life for A and B.",
           "Do not forget non-cutting time. If it is large, a faster cut saves less than it seems.",
           "Tool life measured in a short trial can be optimistic. Use the break-even figure as your margin."],
-  source: ["<i>In Cut Optimization – Establishing Operating Conditions</i> (cutting-tool training deck), and standard machining economics (Kalpakjian and Schmid). Default values are illustrative."]
+  source: ["Standard machining economics (Kalpakjian and Schmid): burden rate, tool cost and tool-change time per part. Default values are illustrative."]
 });

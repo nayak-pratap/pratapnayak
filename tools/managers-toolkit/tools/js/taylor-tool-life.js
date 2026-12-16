@@ -98,8 +98,7 @@ TK.tool({
     "n and C are valid only for one work material, grade, geometry, feed and depth.",
     "The rule that a speed change changes life by about twice as much holds when n is near 0.5. For carbide at n = 0.3 the effect is about 3.3×."
   ],
-  source: ["<i>In Cut Optimization – Establishing Operating Conditions</i> (cutting-tool training deck).",
-           "M. C. Shaw, <i>Tool Life</i>, and <i>Metal Cutting</i> (Trent). Default n = 0.30 is a typical carbide value."]
+  source: [           "M. C. Shaw, <i>Tool Life</i>, and <i>Metal Cutting</i> (Trent). Default n = 0.30 is a typical carbide value."]
 });
 
 /* Taylor curve: life against speed, with the given points marked. */
