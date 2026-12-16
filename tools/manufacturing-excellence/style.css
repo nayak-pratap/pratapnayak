@@ -1,6 +1,15 @@
 
-:root{--paper:#f6f4ef;--paper-card:#fffefb;--ink:#1a212e;--ink-mute:#5c6674;--line:#dcdfe3;--line-strong:#b9c0ca;--blue:#1d4e89;--blue-dim:#7c9abd;--blue-wash:#eaf0f7;--copper:#9a6b2b;
---font-display:'Space Grotesk',sans-serif;--font-body:'IBM Plex Sans',sans-serif;--font-mono:'IBM Plex Mono',monospace;--content-w:680px;--sheet-w:940px}
+/* Warm Paper, Slate Ink and Mint Green.
+   --blue* are kept as aliases of --green* for existing inline references. */
+:root{
+--paper:#f8f7f3;--paper-card:#ffffff;--ink:#142d32;--ink-soft:#203c40;--ink-mute:#56666a;
+--line:#dce2dc;--line-strong:#b7c4ba;
+--green:#27634e;--green-deep:#163e30;--mint:#bde4ce;--mint-tint:#d5ebdc;--soft:#eef2ed;
+--copper:#93601c;
+--blue:var(--green);--blue-dim:#7fa894;--blue-wash:var(--soft);
+--font-display:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+--font-body:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--content-w:680px;--sheet-w:940px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:repeating-linear-gradient(0deg,rgba(29,78,137,.035) 0,rgba(29,78,137,.035) 1px,transparent 1px,transparent 48px),repeating-linear-gradient(90deg,rgba(29,78,137,.035) 0,rgba(29,78,137,.035) 1px,transparent 1px,transparent 48px),var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}

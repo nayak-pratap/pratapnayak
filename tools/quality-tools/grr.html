@@ -69,7 +69,7 @@ function run(){
       stat(f(g.pctEv,1)+'%','Repeatability (EV)')+stat(f(g.pctAv,1)+'%','Reproducibility (AV)')+stat(f(g.pctPv,1)+'%','Part variation (PV)')+
       (g.pctTolerance!==undefined?stat(f(g.pctTolerance,1)+'%','GRR as % of tolerance (6 sigma)'):'');
     var W=860,x=0,s='';
-    [['Repeatability',g.pctEv,'#b54708'],['Reproducibility',g.pctAv,'#7a5af8'],['Part variation',g.pctPv,'#0b6e4f']].forEach(function(p){
+    [['Repeatability',g.pctEv,'#b54708'],['Reproducibility',g.pctAv,'#7a5af8'],['Part variation',g.pctPv,'#27634e']].forEach(function(p){
       var w=Math.max(0,p[1])/ (g.pctEv+g.pctAv+g.pctPv)*W;
       s+='<rect x="'+x+'" y="6" width="'+w+'" height="34" fill="'+p[2]+'"><title>'+p[0]+' '+f(p[1],1)+'%</title></rect>';
       if(w>90)s+='<text x="'+(x+8)+'" y="28" font-size="13" fill="#fff">'+p[0]+' '+f(p[1],1)+'%</text>';x+=w});

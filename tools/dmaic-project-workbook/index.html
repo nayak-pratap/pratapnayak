@@ -6,34 +6,31 @@
 <title>DMAIC Project Workbook | Pratap Nayak</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="One carbide-insert project carried from charter to closure on a single dataset: every stage computes from the stage before, with gates that block when the evidence is not there.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 html{-webkit-text-size-adjust:100%}
 
 /* A project traveller card: the document that rides with the job from first
    gate to last. Same inspection-room palette as the framework pages. */
 :root{
-  --bg:#F1F4F7; --surface:#FFFFFF; --surface-2:#E8EDF3; --ink:#0F1A25; --ink-2:#475667; --line:#CBD4DE;
-  --accent:#0F5BC4; --accent-ink:#FFFFFF; --accent-soft:#DDE9FA;
+  --bg:#f8f7f3; --surface:#ffffff; --surface-2:#eef2ed; --ink:#142d32; --ink-2:#56666a; --line:#dce2dc;
+  --accent:#27634e; --accent-ink:#FFFFFF; --accent-soft:#d5ebdc;
   --good:#1B7F46; --good-soft:#DCF1E4; --warn:#8F6200; --warn-soft:#F7ECCF; --bad:#BF3B2B; --bad-soft:#F9DEDA;
-  --font-display:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-display:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   --font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --r:6px;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0D1319; --surface:#141C25; --surface-2:#1B2531; --ink:#E7EDF3; --ink-2:#9FADBB; --line:#2A3644;
-    --accent:#6DAEF0; --accent-ink:#08121C; --accent-soft:#16283D;
+    --bg:#142d32; --surface:#203c40; --surface-2:#27484c; --ink:#eef2ed; --ink-2:#a9bdb6; --line:#2c4a4e;
+    --accent:#bde4ce; --accent-ink:#142d32; --accent-soft:#1d3a3b;
     --good:#4CC380; --good-soft:#123223; --warn:#E0B04A; --warn-soft:#33290F; --bad:#EE7B6B; --bad-soft:#3A1A16;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0D1319; --surface:#141C25; --surface-2:#1B2531; --ink:#E7EDF3; --ink-2:#9FADBB; --line:#2A3644;
-  --accent:#6DAEF0; --accent-ink:#08121C; --accent-soft:#16283D;
+  --bg:#142d32; --surface:#203c40; --surface-2:#27484c; --ink:#eef2ed; --ink-2:#a9bdb6; --line:#2c4a4e;
+  --accent:#bde4ce; --accent-ink:#142d32; --accent-soft:#1d3a3b;
   --good:#4CC380; --good-soft:#123223; --warn:#E0B04A; --warn-soft:#33290F; --bad:#EE7B6B; --bad-soft:#3A1A16;
   color-scheme:dark;
 }

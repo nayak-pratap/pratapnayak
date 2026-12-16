@@ -3,9 +3,9 @@
 @font-face{ font-family:"Instrument Sans"; src:url("fonts/instrument-sans.woff2") format("woff2"); font-weight:400 700; font-stretch:75% 100%; font-style:normal; font-display:swap; }
 @font-face{ font-family:"Instrument Sans"; src:url("fonts/instrument-sans-italic.woff2") format("woff2"); font-weight:400 700; font-stretch:75% 100%; font-style:italic; font-display:swap; }
 :root{
-  --bg:#f2f4f7; --paper:#ffffff; --ink:#0f1a27; --ink-soft:#233143; --body:#45525f; --quiet:#5d6a78;
-  --line:#d6dce3; --line-soft:#e5e9ee; --box:#e8eef5;
-  --accent:#1d4e89; --accent-strong:#153b69; --accent-soft:#7c9abd; --accent-wash:rgba(29,78,137,.08); --on-accent:#ffffff;
+  --bg:#f8f7f3; --paper:#ffffff; --ink:#142d32; --ink-soft:#203c40; --body:#3f5055; --quiet:#56666a;
+  --line:#dce2dc; --line-soft:#e8ece7; --box:#eef2ed;
+  --accent:#27634e; --accent-strong:#163e30; --accent-soft:#7fa894; --accent-wash:rgba(39,99,78,.08); --on-accent:#ffffff;
   --copper:#93601c;
   --shadow:0 1px 2px rgba(15,26,39,.05), 0 14px 34px -20px rgba(15,26,39,.28);
   --display:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;
@@ -13,14 +13,14 @@
   --max:1120px; --header-h:64px; --r:14px; --r-sm:8px; color-scheme:light;
 }
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
-  --bg:#0b1118; --paper:#121a24; --ink:#edf1f6; --ink-soft:#d5dde7; --body:#b4bfcb; --quiet:#8a98a8;
-  --line:#263242; --line-soft:#1c2632; --box:#18222e;
-  --accent:#86b6ee; --accent-strong:#aacdf5; --accent-soft:#3f6da3; --accent-wash:rgba(134,182,238,.1); --on-accent:#08182b;
+  --bg:#0f2226; --paper:#142d32; --ink:#eef2ed; --ink-soft:#d5ebdc; --body:#b8c9c2; --quiet:#93a89f;
+  --line:#2c4a4e; --line-soft:#1e383b; --box:#203c40;
+  --accent:#bde4ce; --accent-strong:#d5ebdc; --accent-soft:#4e7d68; --accent-wash:rgba(189,228,206,.1); --on-accent:#142d32;
   --copper:#dca766; --shadow:0 1px 2px rgba(0,0,0,.4), 0 16px 36px -20px rgba(0,0,0,.7); color-scheme:dark; } }
 :root[data-theme="dark"]{
-  --bg:#0b1118; --paper:#121a24; --ink:#edf1f6; --ink-soft:#d5dde7; --body:#b4bfcb; --quiet:#8a98a8;
-  --line:#263242; --line-soft:#1c2632; --box:#18222e;
-  --accent:#86b6ee; --accent-strong:#aacdf5; --accent-soft:#3f6da3; --accent-wash:rgba(134,182,238,.1); --on-accent:#08182b;
+  --bg:#0f2226; --paper:#142d32; --ink:#eef2ed; --ink-soft:#d5ebdc; --body:#b8c9c2; --quiet:#93a89f;
+  --line:#2c4a4e; --line-soft:#1e383b; --box:#203c40;
+  --accent:#bde4ce; --accent-strong:#d5ebdc; --accent-soft:#4e7d68; --accent-wash:rgba(189,228,206,.1); --on-accent:#142d32;
   --copper:#dca766; --shadow:0 1px 2px rgba(0,0,0,.4), 0 16px 36px -20px rgba(0,0,0,.7); color-scheme:dark; }
 
 *{ box-sizing:border-box; }

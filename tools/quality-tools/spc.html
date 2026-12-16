@@ -70,7 +70,7 @@ function run(){
   $('cap').innerHTML=h;
   $('t1').textContent=(type==='imr'?'Individuals chart':'Xbar chart (n='+n+')');
   $('t2').textContent=type==='imr'?'Moving range chart':'Range chart';
-  draw($('c1'),c.points,c.cl,c.ucl,c.lcl,fl,'#0b6e4f');
+  draw($('c1'),c.points,c.cl,c.ucl,c.lcl,fl,'#27634e');
   draw($('c2'),c.range.points,c.range.cl,c.range.ucl,c.range.lcl,fr,'#475467');
   var names={1:'point beyond 3 sigma',2:'nine in a row on one side',3:'six in a row trending'};
   var li=fl.map(function(v){return '<li>Point '+(v.index+1)+': rule '+v.rule+', '+names[v.rule]+'</li>'}).concat(fr.map(function(v){return '<li>Range point '+(v.index+1)+': beyond 3 sigma</li>'}));

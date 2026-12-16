@@ -41,7 +41,7 @@ function calc(){
     var r=Q.qfd(needs,D.reqs,D.mx);
     var rows=r.reqs.slice().sort(function(a,b){return a.rank-b.rank}),W=860,max=Math.max.apply(null,rows.map(function(x){return x.pct}))||1,s='';
     rows.forEach(function(x,i){var y=8+i*34,w=x.pct/max*(W-330);
-      s+='<text x="196" y="'+(y+17)+'" text-anchor="end" font-size="13" fill="currentColor">'+esc(x.name||'(unnamed)')+'</text><rect x="204" y="'+y+'" width="'+w+'" height="24" fill="'+(x.rank===1?'#0b6e4f':'#475467')+'"><title>'+esc(x.name)+': '+x.pct.toFixed(1)+'%</title></rect><text x="'+(212+w)+'" y="'+(y+17)+'" font-size="12" fill="currentColor">'+x.pct.toFixed(1)+'%</text>'});
+      s+='<text x="196" y="'+(y+17)+'" text-anchor="end" font-size="13" fill="currentColor">'+esc(x.name||'(unnamed)')+'</text><rect x="204" y="'+y+'" width="'+w+'" height="24" fill="'+(x.rank===1?'#27634e':'#475467')+'"><title>'+esc(x.name)+': '+x.pct.toFixed(1)+'%</title></rect><text x="'+(212+w)+'" y="'+(y+17)+'" font-size="12" fill="currentColor">'+x.pct.toFixed(1)+'%</text>'});
     $('c').setAttribute('viewBox','0 0 '+W+' '+(rows.length*34+12));$('c').innerHTML=s;
     $('warn').innerHTML=r.unaddressed.length?'<p class="err">No requirement addresses: '+r.unaddressed.map(esc).join(', ')+'.</p>':'';
     $('res').hidden=false;

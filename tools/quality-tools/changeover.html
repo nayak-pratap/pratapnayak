@@ -71,7 +71,7 @@ function calc(){
       '<div class="stat"><b>'+f(a.externalAfter)+' min</b><span>Work moved outside the window</span></div>'+
       (a.warnings.length?'<p class="err" style="grid-column:1/-1">'+a.warnings.map(esc).join(' ')+'</p>':'');
     var W=860,H=150,l=150,r2=70,bw=34,max=a.baseline||1,s='';
-    [['Today',a.baseline,'#b42318'],['Separated',a.separated,'#b54708'],['Streamlined',a.streamlined,'#0b6e4f']].forEach(function(p,i){
+    [['Today',a.baseline,'#b42318'],['Separated',a.separated,'#b54708'],['Streamlined',a.streamlined,'#27634e']].forEach(function(p,i){
       var y=10+i*44,w=p[1]/max*(W-l-r2);
       s+='<text x="'+(l-8)+'" y="'+(y+22)+'" text-anchor="end" font-size="13" fill="currentColor">'+p[0]+'</text>'+
          '<rect x="'+l+'" y="'+y+'" width="'+w+'" height="'+bw+'" fill="'+p[2]+'"><title>'+p[0]+': '+f(p[1])+' min</title></rect>'+

@@ -59,7 +59,7 @@ function run(){
     $('cmp').innerHTML=stat(f(push.throughput,3),'Push: throughput/min')+stat(f(push.cycleTime,1)+' min','Push: cycle time',over?'bad':'')+stat(f(push.wip,1),'Push: average WIP',over?'bad':'')+
       stat(f(pull.throughput,3),'Pull (cap '+cw+'): throughput/min')+stat(f(pull.cycleTime,1)+' min','Pull: cycle time','good')+stat(f(pull.wip,1),'Pull: average WIP','good')+
       (over?'<p class="err" style="grid-column:1/-1">Push rate is at or above bottleneck capacity ('+f(cap,3)+'/min): the queue grows without limit, so push numbers depend on run length.</p>':'');
-    line($('c1'),sw.map(function(p){return [p.wip,p.throughput]}),'#0b6e4f','units/min',cw,cap);
+    line($('c1'),sw.map(function(p){return [p.wip,p.throughput]}),'#27634e','units/min',cw,cap);
     line($('c2'),sw.map(function(p){return [p.wip,p.cycleTime]}),'#475467','min',cw,0);
     $('res').hidden=false;
   }catch(e){$('msg').textContent=e.message;$('res').hidden=true}

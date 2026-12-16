@@ -70,7 +70,7 @@ function calcOee(){
     var r=O.oee({plannedMin:+$('pl').value,downMin:+$('dn').value,idealCycleMin:+$('ic').value,totalCount:+$('tc').value,goodCount:+$('gc').value});
     el.innerHTML=stat(pct(r.oee),'OEE',r.oee>=.85?'good':r.oee>=.6?'mid':'bad')+stat(pct(r.availability),'Availability')+stat(pct(r.performance),'Performance')+stat(pct(r.quality),'Quality')+
       (r.warnings.length?'<p class="err" style="grid-column:1/-1">'+r.warnings[0]+'</p>':'');
-    var parts=[['Productive',r.loss.productive,'#0b6e4f'],['Quality loss',r.loss.quality,'#b54708'],['Speed loss',r.loss.speed,'#7a5af8'],['Downtime',r.loss.availability,'#b42318']];
+    var parts=[['Productive',r.loss.productive,'#27634e'],['Quality loss',r.loss.quality,'#b54708'],['Speed loss',r.loss.speed,'#7a5af8'],['Downtime',r.loss.availability,'#b42318']];
     var tot=parts.reduce(function(a,p){return a+p[1]},0),x=0,W=860,s='';
     parts.forEach(function(p){var w=p[1]/tot*W;s+='<rect x="'+x+'" y="6" width="'+Math.max(w,0)+'" height="34" fill="'+p[2]+'"><title>'+p[0]+': '+fmt(p[1],0)+' min</title></rect>';
       if(w>60)s+='<text x="'+(x+8)+'" y="28" font-size="13" fill="#fff">'+p[0]+' '+fmt(p[1],0)+'</text>';x+=w});
@@ -103,7 +103,7 @@ function calcKing(){
     var pts=[],W=860,H=210,l=48,rr=16,t=10,b=28,u;
     for(u=0.05;u<=0.96;u+=0.01)pts.push([u,O.kingman(Object.assign({utilization:u},base)).cycleTime]);
     var mx=Math.max.apply(null,pts.map(function(p){return p[1]})),X=function(u){return l+(u-0.05)/0.91*(W-l-rr)},Y=function(c){return t+(1-c/mx)*(H-t-b)};
-    var s='<polyline fill="none" stroke="#0b6e4f" stroke-width="2" points="'+pts.map(function(p){return X(p[0])+','+Y(p[1])}).join(' ')+'"/>';
+    var s='<polyline fill="none" stroke="#27634e" stroke-width="2" points="'+pts.map(function(p){return X(p[0])+','+Y(p[1])}).join(' ')+'"/>';
     var cu=+$('ku').value;if(cu>=0.05&&cu<=0.96)s+='<circle cx="'+X(cu)+'" cy="'+Y(r.cycleTime)+'" r="5" fill="#d92d20"/>';
     [0.1,0.3,0.5,0.7,0.9].forEach(function(u){s+='<text x="'+X(u)+'" y="'+(H-8)+'" text-anchor="middle" font-size="12" fill="currentColor">'+Math.round(u*100)+'%</text>'});
     s+='<text x="4" y="'+(t+10)+'" font-size="12" fill="currentColor">'+fmt(mx,0)+' min</text><text x="4" y="'+(H-b)+'" font-size="12" fill="currentColor">0</text>';
