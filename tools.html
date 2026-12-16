@@ -35,6 +35,10 @@
 </script>
 
 <style>
+@font-face{font-family:"Bricolage Grotesque";src:url("/fonts/bricolage-grotesque.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url("/fonts/instrument-sans.woff2") format("woff2");font-weight:400 700;font-stretch:75% 100%;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url("/fonts/instrument-sans-italic.woff2") format("woff2");font-weight:400 700;font-stretch:75% 100%;font-style:italic;font-display:swap}
+
 :root {
   --ink: #142d32;
   --ink-soft: #203c40;
@@ -65,7 +69,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   font-size: 1rem;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
@@ -850,6 +854,8 @@ button:focus-visible {
     display: flex;
   }
 }
+
+h1,h2,h3,h4{ font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif; }
 </style>
 </head>
 <body>
