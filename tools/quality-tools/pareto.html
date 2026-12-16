@@ -42,7 +42,7 @@ function run(){
     var Y=function(v){return t+(1-v/max)*(H-t-b)},YP=function(v){return t+(1-v/100)*(H-t-b)};
     p.rows.forEach(function(row,i){
       var x=l+i*bw,vital=i<p.vitalFew;
-      s+='<rect x="'+(x+4)+'" y="'+Y(row.count)+'" width="'+(bw-8)+'" height="'+(H-b-Y(row.count))+'" fill="'+(vital?'#27634e':'#98a2b3')+'"><title>'+esc(row.name)+': '+row.count+' ('+f(row.pct,1)+'%)</title></rect>';
+      s+='<rect x="'+(x+4)+'" y="'+Y(row.count)+'" width="'+(bw-8)+'" height="'+(H-b-Y(row.count))+'" fill="'+(vital?'#27634e':'#78858f')+'"><title>'+esc(row.name)+': '+row.count+' ('+f(row.pct,1)+'%)</title></rect>';
       s+='<text transform="translate('+(x+bw/2)+','+(H-b+10)+') rotate(40)" font-size="12" fill="currentColor">'+esc(row.name.length>22?row.name.slice(0,21)+'…':row.name)+'</text>';
     });
     s+='<polyline fill="none" stroke="#b42318" stroke-width="2" points="'+p.rows.map(function(row,i){return (l+i*bw+bw/2)+','+YP(row.cumPct)}).join(' ')+'"/>';
